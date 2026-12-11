@@ -17,6 +17,7 @@ import {
   useSortable,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import type { MoveExtras, ShelfItem } from "@/lib/books/shelf-data";
@@ -277,6 +278,14 @@ function QuickMenu({ book, step, setStep, pick, commit, remove, close }: MenuPro
                   </button>
                 );
               })}
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <Link href={`/libro/${book.bookId}/cuaderno`} className={`${primary} flex items-center justify-center`}>
+                {t("Shelf.rate")}
+              </Link>
+              <Link href={`/libro/${book.bookId}`} className={`${ghost} flex items-center justify-center`}>
+                {t("Shelf.detail")}
+              </Link>
             </div>
             <button type="button" onClick={() => setStep("remove")} className="min-h-11 text-sm font-medium text-brick">
               {t("Shelf.remove")}

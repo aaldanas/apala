@@ -6,9 +6,9 @@ import { renderWithIntl } from "@/test/intl";
 import { Shelves } from "./Shelves";
 
 const items: ShelfItem[] = [
-  { id: "obaba", status: "reading", position: 1, title: "Obabakoak", authors: ["Bernardo Atxaga"], coverUrl: null, pages: 360, externalId: "/works/1" },
-  { id: "patria", status: "want", position: 1, title: "Patria", authors: ["Fernando Aramburu"], coverUrl: null, pages: 650, externalId: "/works/2" },
-  { id: "nada", status: "want", position: 2, title: "Nada", authors: ["Carmen Laforet"], coverUrl: null, pages: null, externalId: "/works/3" },
+  { id: "obaba", bookId: "b1", status: "reading", position: 1, title: "Obabakoak", authors: ["Bernardo Atxaga"], coverUrl: null, pages: 360, externalId: "/works/1" },
+  { id: "patria", bookId: "b2", status: "want", position: 1, title: "Patria", authors: ["Fernando Aramburu"], coverUrl: null, pages: 650, externalId: "/works/2" },
+  { id: "nada", bookId: "b3", status: "want", position: 2, title: "Nada", authors: ["Carmen Laforet"], coverUrl: null, pages: null, externalId: "/works/3" },
 ];
 
 function setup() {
@@ -40,6 +40,8 @@ describe("Shelves", () => {
     const { user } = setup();
     const dialog = await openMenu(user, "Patria");
     expect(within(dialog).getByRole("button", { name: "Quiero leer" })).toHaveAttribute("aria-pressed", "true");
+    expect(within(dialog).getByRole("link", { name: "Valorar" })).toHaveAttribute("href", "/libro/b2/cuaderno");
+    expect(within(dialog).getByRole("link", { name: "Ver ficha" })).toHaveAttribute("href", "/libro/b2");
   });
 
   it("al empezar un libro pregunta si la edición tiene esas páginas", async () => {

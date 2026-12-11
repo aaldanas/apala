@@ -89,7 +89,7 @@
     "submit": "Buscar",
     "noResults": "No hemos encontrado nada con «{query}».",
     "error": "El catálogo no responde ahora mismo. Inténtalo en un rato.",
-    "add": "+ Quiero leer",
+    "add": "Añadir +",
     "added": "En tu apala",
     "addAria": "Añadir {title} a Quiero leer",
     "addError": "No se ha podido añadir",

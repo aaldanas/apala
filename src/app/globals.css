@@ -30,3 +30,18 @@ body {
   outline: 2px solid var(--color-moss);
   outline-offset: 2px;
 }
+
+/* Giro del lomo a la portada y hoja del menú rápido (como en las maquetas). */
+@keyframes apala-flip {
+  from { transform: perspective(600px) rotateY(-88deg); opacity: 0.4; }
+  to { transform: perspective(600px) rotateY(0); opacity: 1; }
+}
+@keyframes apala-sheet {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.apala-flip { animation: apala-flip 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.apala-sheet { animation: apala-sheet 0.25s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .apala-flip, .apala-sheet { animation: none; }
+}

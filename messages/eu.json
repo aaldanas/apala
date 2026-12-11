@@ -22,6 +22,38 @@
     "value": "{value} izar 5etik"
   },
   "Home": {
-    "underConstruction": "Apala muntatzen ari gara. Laster sartu ahal izango zara zure gonbidapenarekin."
+    "underConstruction": "Apala muntatzen ari gara. Laster sartu ahal izango zara zure gonbidapenarekin.",
+    "login": "Sartu",
+    "hello": "Kaixo, {name}",
+    "comingSoon": "Laster zure apala hemen egongo da."
+  },
+  "Auth": {
+    "title": "Sartu Apalan",
+    "emailLabel": "Zure emaila",
+    "emailPlaceholder": "izena@posta.eus",
+    "sendLink": "Bidali esteka",
+    "sending": "Bidaltzen…",
+    "google": "Jarraitu Googlerekin",
+    "or": "edo",
+    "sent": "Esteka bat bidali dizugu {email} helbidera. Ireki gailu honetan sartzeko.",
+    "error": "Ezin izan dizugu esteka bidali. Saiatu berriro.",
+    "logout": "Saioa itxi",
+    "inviteOnly": "Apala gonbidapenarekin bakarrik erabil daiteke. Gonbidatu bazaituzte, ireki bidali dizuten esteka."
+  },
+  "Invite": {
+    "invitedBy": "{name}(e)k gonbidatu zaitu",
+    "accept": "Gonbidapena onartu",
+    "invalid": "Gonbidapen hau ez da baliozkoa edo erabilita dago. Eskatu zure lagunari beste bat bidaltzeko.",
+    "welcomeTitle": "Ongi etorri Apalara",
+    "nameLabel": "Nola duzu izena?",
+    "namePlaceholder": "Zure izena",
+    "join": "Sartu Apalan",
+    "noInvite": "Sartzeko gonbidapen bat behar duzu. Eskatu lagun bati bere esteka bidaltzeko.",
+    "redeemError": "Gonbidapena ez da baliozkoa edo erabilita dago.",
+    "create": "Gonbidatu lagun bat",
+    "createHint": "Estekak pertsona batentzat balio du eta 7 egunean iraungitzen da.",
+    "copy": "Kopiatu esteka",
+    "copied": "Esteka kopiatuta",
+    "createError": "Ezin izan da gonbidapena sortu. Saiatu berriro."
   }
 }

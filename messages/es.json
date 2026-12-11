@@ -22,6 +22,38 @@
     "value": "{value} de 5 estrellas"
   },
   "Home": {
-    "underConstruction": "Estamos montando la apala. Muy pronto podrás entrar con tu invitación."
+    "underConstruction": "Estamos montando la apala. Muy pronto podrás entrar con tu invitación.",
+    "login": "Entrar",
+    "hello": "Hola, {name}",
+    "comingSoon": "Muy pronto aquí estará tu apala."
+  },
+  "Auth": {
+    "title": "Entrar en Apala",
+    "emailLabel": "Tu email",
+    "emailPlaceholder": "nombre@correo.com",
+    "sendLink": "Enviarme el enlace",
+    "sending": "Enviando…",
+    "google": "Continuar con Google",
+    "or": "o",
+    "sent": "Te hemos enviado un enlace a {email}. Ábrelo en este dispositivo para entrar.",
+    "error": "No hemos podido enviarte el enlace. Inténtalo de nuevo.",
+    "logout": "Cerrar sesión",
+    "inviteOnly": "Apala funciona solo con invitación. Si te han invitado, abre el enlace que te pasaron."
+  },
+  "Invite": {
+    "invitedBy": "{name} te ha invitado",
+    "accept": "Aceptar invitación",
+    "invalid": "Esta invitación no es válida o ya se ha usado. Pide a tu amigo que te mande otra.",
+    "welcomeTitle": "Te damos la bienvenida a Apala",
+    "nameLabel": "¿Cómo te llamas?",
+    "namePlaceholder": "Tu nombre",
+    "join": "Entrar en Apala",
+    "noInvite": "Para entrar necesitas una invitación. Pide a un amigo que te mande su enlace.",
+    "redeemError": "La invitación no es válida o ya se ha usado.",
+    "create": "Invitar a un amigo",
+    "createHint": "El enlace sirve para una persona y caduca en 7 días.",
+    "copy": "Copiar enlace",
+    "copied": "Enlace copiado",
+    "createError": "No se ha podido crear la invitación. Inténtalo de nuevo."
   }
 }

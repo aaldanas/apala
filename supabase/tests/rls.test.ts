@@ -27,6 +27,14 @@ const OUTSIDER = "00000000-0000-0000-0000-00000000000c";
 
 let db: PGlite;
 
+/** Ejecuta `sql` sin sesión (rol anon), dentro de una transacción. */
+async function asAnon<T = Record<string, unknown>>(sql: string, params: unknown[] = []) {
+  return db.transaction(async (tx) => {
+    await tx.exec(`set local role anon;`);
+    return (await tx.query<T>(sql, params)).rows;
+  });
+}
+
 /** Ejecuta `sql` como el usuario `userId` (rol authenticated), dentro de una transacción. */
 async function as<T = Record<string, unknown>>(userId: string, sql: string, params: unknown[] = []) {
   return db.transaction(async (tx) => {
@@ -61,6 +69,11 @@ describe("invitaciones", () => {
     expect(code).toBeTruthy();
   });
 
+  it("sin cuenta solo se ve el nombre de quien invita", async () => {
+    expect(await asAnon(`select * from public.invite_info($1)`, [code])).toEqual([{ inviter_name: "Ane" }]);
+    expect(await asAnon(`select * from public.invites`)).toEqual([]);
+  });
+
   it("alguien sin perfil no ve nada", async () => {
     expect(await as(JON, `select * from public.profiles`)).toHaveLength(0);
   });
@@ -76,6 +89,10 @@ describe("invitaciones", () => {
 
   it("una invitación usada no vale dos veces", async () => {
     await expect(as(OUTSIDER, `select public.redeem_invite($1, 'Intruso')`, [code])).rejects.toThrow(/invalid_invite/);
+  });
+
+  it("una invitación usada ya no muestra quién invita", async () => {
+    expect(await asAnon(`select * from public.invite_info($1)`, [code])).toEqual([]);
   });
 
   it("un código inventado no vale", async () => {

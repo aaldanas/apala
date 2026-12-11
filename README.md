@@ -45,14 +45,32 @@ El esquema está en [`supabase/migrations`](supabase/migrations). Hay dos formas
 - **Con la CLI de Supabase:** `npx supabase link --project-ref <tu-proyecto>` y después `npx supabase db push`.
 - **A mano:** pega el contenido del archivo de migración en el SQL Editor del panel de Supabase.
 
-Apala solo admite miembros con invitación, así que el primer miembro se crea a mano. Regístrate en la app y, en el SQL Editor, ejecuta:
+### Login
+
+En el panel de Supabase, en la configuración de URLs de Authentication:
+
+- **Site URL:** la dirección de la app (por ejemplo, la de Vercel).
+- **Redirect URLs:** `https://<tu-dominio>/auth/callback` y, para desarrollo, `http://localhost:3000/auth/callback`.
+
+El enlace mágico por email funciona sin más configuración. Para entrar con Google hay que activar el proveedor Google en Authentication y crear sus credenciales en Google Cloud.
+
+### Primer miembro
+
+Apala solo admite miembros con invitación, así que el primer miembro se crea a mano. Entra en la app con tu email (llegarás a una pantalla que pide invitación) y, en el SQL Editor, ejecuta:
 
 ```sql
 insert into public.profiles (id, display_name)
 select id, 'Tu nombre' from auth.users where email = 'tu@email.com';
 ```
 
-A partir de ahí, el resto entra con las invitaciones que crees.
+Recarga la app: ya eres miembro y puedes crear invitaciones para el resto.
+
+### Cómo funciona una invitación
+
+1. Un miembro crea un enlace (`/invitacion/<código>`), que sirve para una persona y caduca en 7 días.
+2. El invitado lo abre, ve quién le invita y lo acepta.
+3. Entra con su email o con Google.
+4. Elige su nombre. En ese momento se canjea la invitación, se crea su perfil y él y quien le invitó pasan a seguirse.
 
 ## Scripts
 

@@ -89,7 +89,7 @@
     "submit": "Bilatu",
     "noResults": "Ez dugu ezer aurkitu «{query}» bilaketarekin.",
     "error": "Katalogoak ez du erantzuten orain. Saiatu geroago.",
-    "add": "+ Irakurtzeko",
+    "add": "Gehitu +",
     "added": "Zure apalean",
     "addAria": "Gehitu {title} Irakurtzeko apalera",
     "addError": "Ezin izan da gehitu",

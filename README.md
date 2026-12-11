@@ -12,7 +12,7 @@ Apala («estantería» en euskera) es una alternativa sencilla a Goodreads pensa
 - **Valoraciones y reseñas:** de 0,5 a 5 estrellas, en medias estrellas, sobre una página de cuaderno. Las reseñas se pueden marcar como spoiler.
 - **Páginas de tu edición:** al empezar un libro confirmas o corriges su número de páginas. Al dejarlo, apuntas la página o el porcentaje donde lo dejaste.
 - **Amigos:** se sigue a alguien sin solicitud. El feed muestra lo que empiezan, terminan, reseñan o dejan.
-- **Solo con invitación:** cada miembro puede invitar a otros con un enlace de un solo uso.
+- **Solo con invitación:** cada miembro crea un enlace de grupo, que se manda una vez al grupo de amigos. Vale para varias personas durante 30 días y se puede anular.
 - **Bilingüe:** castellano y euskera desde el primer día.
 
 ## Stack
@@ -67,7 +67,7 @@ Recarga la app: ya eres miembro y puedes crear invitaciones para el resto.
 
 ### Cómo funciona una invitación
 
-1. Un miembro crea un enlace (`/invitacion/<código>`), que sirve para una persona y caduca en 7 días.
+1. Un miembro crea un enlace de grupo (`/invitacion/<código>`). Vale para varias personas durante 30 días, admite un máximo opcional de usos y se puede anular.
 2. El invitado lo abre, ve quién le invita y lo acepta.
 3. Entra con su email o con Google.
 4. Elige su nombre. En ese momento se canjea la invitación, se crea su perfil y él y quien le invitó pasan a seguirse.

@@ -36,9 +36,26 @@ export async function redeemInvite(_prev: RedeemState, formData: FormData): Prom
   redirect("/");
 }
 
-export type CreateInviteState = { url: string } | { error: true } | null;
+export type GroupInvite = { code: string; url: string; uses: number; expiresAt: string };
+export type CreateInviteState = { invite: GroupInvite } | { error: true } | null;
 
-/** Crea una invitación de un solo uso y devuelve su enlace. */
+/** El enlace de grupo vigente de un miembro, si tiene uno. */
+export async function getActiveInvite(userId: string): Promise<GroupInvite | null> {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("invites")
+    .select("code, uses, max_uses, expires_at")
+    .eq("created_by", userId)
+    .is("revoked_at", null)
+    .gt("expires_at", new Date().toISOString())
+    .order("created_at", { ascending: false })
+    .limit(5);
+  const row = (data ?? []).find((r) => r.max_uses === null || r.uses < r.max_uses);
+  if (!row) return null;
+  return { code: row.code, url: inviteUrl(await siteOrigin(), row.code), uses: row.uses, expiresAt: row.expires_at };
+}
+
+/** Crea un enlace de grupo: vale para varias personas durante 30 días (RF-02). */
 export async function createInvite(): Promise<CreateInviteState> {
   const viewer = await getViewer();
   if (viewer.state !== "member") return { error: true };
@@ -47,11 +64,26 @@ export async function createInvite(): Promise<CreateInviteState> {
   const { data, error } = await supabase
     .from("invites")
     .insert({ created_by: viewer.userId })
-    .select("code")
+    .select("code, uses, expires_at")
     .single();
   if (error || !data) return { error: true };
 
-  return { url: inviteUrl(await siteOrigin(), data.code) };
+  return {
+    invite: { code: data.code, url: inviteUrl(await siteOrigin(), data.code), uses: data.uses, expiresAt: data.expires_at },
+  };
+}
+
+/** Anula un enlace de grupo para que deje de valer. */
+export async function revokeInvite(code: string): Promise<boolean> {
+  const viewer = await getViewer();
+  if (viewer.state !== "member" || !isInviteCode(code)) return false;
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("invites")
+    .update({ revoked_at: new Date().toISOString() })
+    .eq("code", code)
+    .eq("created_by", viewer.userId);
+  return !error;
 }
 
 export async function signOut() {

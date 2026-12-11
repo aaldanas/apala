@@ -258,3 +258,37 @@ describe("feed", () => {
     expect(await as(JON, `delete from public.comments returning id`)).toHaveLength(1);
   });
 });
+
+describe("funciones internas", () => {
+  const canExecute = async (role: string, fn: string) => {
+    const [row] = (
+      await db.query<{ ok: boolean }>(`select has_function_privilege($1, $2, 'execute') as ok`, [role, fn])
+    ).rows;
+    return row.ok;
+  };
+
+  it("nadie puede llamar a la función del trigger del feed", async () => {
+    expect(await canExecute("anon", "public.log_activity()")).toBe(false);
+    expect(await canExecute("authenticated", "public.log_activity()")).toBe(false);
+  });
+
+  it("sin sesión no se puede preguntar quién es miembro", async () => {
+    expect(await canExecute("anon", "public.is_member()")).toBe(false);
+    expect(await canExecute("authenticated", "public.is_member()")).toBe(true);
+  });
+
+  it("el feed sigue generando actividad sin ese permiso", async () => {
+    const [book] = await as<{ id: string }>(
+      ANE,
+      `insert into public.books (title, source, created_by) values ('Obabakoak', 'manual', $1) returning id`,
+      [ANE],
+    );
+    await as(ANE, `insert into public.user_books (user_id, book_id, status) values ($1, $2, 'reading')`, [ANE, book.id]);
+    const rows = await as(
+      ANE,
+      `select a.kind from public.activities a join public.user_books ub on ub.id = a.user_book_id where ub.book_id = $1`,
+      [book.id],
+    );
+    expect(rows).toEqual([{ kind: "started" }]);
+  });
+});

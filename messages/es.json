@@ -38,7 +38,9 @@
     "sent": "Te hemos enviado un enlace a {email}. Ábrelo en este dispositivo para entrar.",
     "error": "No hemos podido enviarte el enlace. Inténtalo de nuevo.",
     "logout": "Cerrar sesión",
-    "inviteOnly": "Apala funciona solo con invitación. Si te han invitado, abre el enlace que te pasaron."
+    "inviteOnly": "Apala funciona solo con invitación. Si te han invitado, abre el enlace que te pasaron.",
+    "wait": "Ya te hemos enviado un enlace hace un momento. Espera un minuto y vuelve a intentarlo.",
+    "linkError": "El enlace ha caducado o ya se ha usado. Pide uno nuevo aquí abajo."
   },
   "Invite": {
     "invitedBy": "{name} te ha invitado",

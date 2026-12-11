@@ -2,9 +2,10 @@
 
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { isEmailRateLimit } from "@/lib/auth/redirect";
 import { createClient } from "@/lib/supabase/client";
 
-type Status = "idle" | "sending" | "sent" | "error";
+type Status = "idle" | "sending" | "sent" | "error" | "wait";
 
 /** Entrar con enlace mágico por email o con Google (RF-01). */
 export function LoginForm() {
@@ -21,7 +22,7 @@ export function LoginForm() {
       email,
       options: { emailRedirectTo: callback() },
     });
-    setStatus(error ? "error" : "sent");
+    setStatus(!error ? "sent" : isEmailRateLimit(error) ? "wait" : "error");
   }
 
   async function withGoogle() {
@@ -67,9 +68,9 @@ export function LoginForm() {
         >
           {status === "sending" ? t("sending") : t("sendLink")}
         </button>
-        {status === "error" && (
+        {(status === "error" || status === "wait") && (
           <p role="alert" className="text-sm text-brick">
-            {t("error")}
+            {t(status === "wait" ? "wait" : "error")}
           </p>
         )}
       </form>

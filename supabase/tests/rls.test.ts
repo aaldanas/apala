@@ -370,3 +370,80 @@ describe("avisos", () => {
     }
   });
 });
+
+describe("perfil", () => {
+  const PHOTO = "data:image/png;base64,iVBORw0KGgo=";
+  const avatarOf = async (id: string) => {
+    const [row] = await as<{ avatar_url: string | null }>(JON, `select avatar_url from public.profiles where id = $1`, [id]);
+    return row.avatar_url;
+  };
+
+  it("cada uno escribe su descripción, de hasta 160 caracteres", async () => {
+    await as(ANE, `update public.profiles set bio = 'Novela negra y poesía' where id = $1`, [ANE]);
+    const [ane] = await as<{ bio: string }>(JON, `select bio from public.profiles where id = $1`, [ANE]);
+    expect(ane.bio).toBe("Novela negra y poesía");
+    await expect(as(ANE, `update public.profiles set bio = repeat('a', 161) where id = $1`, [ANE])).rejects.toThrow(/check constraint/);
+    expect(await as(JON, `update public.profiles set bio = 'Hackeado' where id = $1 returning id`, [ANE])).toHaveLength(0);
+  });
+
+  it("los ajustes de siempre se siguen pudiendo cambiar", async () => {
+    expect(await as(ANE, `update public.profiles set locale = 'eu', show_want_in_feed = true where id = $1 returning id`, [ANE])).toHaveLength(1);
+    await as(ANE, `update public.profiles set locale = 'es' where id = $1`, [ANE]);
+  });
+
+  it("nadie escribe la dirección de su foto a mano", async () => {
+    await expect(
+      as(ANE, `update public.profiles set avatar_url = 'https://example.com/espia.png' where id = $1`, [ANE]),
+    ).rejects.toThrow(/permission denied/);
+  });
+
+  it("al subir una foto, su dirección queda en el perfil y los miembros la ven", async () => {
+    await as(ANE, `insert into public.profile_photos (user_id, image) values ($1, $2)`, [ANE, PHOTO]);
+    expect(await avatarOf(ANE)).toMatch(new RegExp(`^/foto/${ANE}\\?v=\\d+$`));
+    expect(await as(JON, `select image from public.profile_photos where user_id = $1`, [ANE])).toEqual([{ image: PHOTO }]);
+    expect(await asAnon(`select image from public.profile_photos`).catch(() => [])).toHaveLength(0);
+  });
+
+  it("cambiar la foto cambia la dirección, para que no se vea la vieja", async () => {
+    const before = await avatarOf(ANE);
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    await as(ANE, `update public.profile_photos set image = $2 where user_id = $1`, [ANE, "data:image/jpeg;base64,/9j/4AAQ"]);
+    expect(await avatarOf(ANE)).not.toBe(before);
+  });
+
+  it("nadie sube, cambia ni quita la foto de otra persona", async () => {
+    await expect(
+      as(JON, `insert into public.profile_photos (user_id, image) values ($1, $2)`, [ANE, PHOTO]),
+    ).rejects.toThrow(/row-level security|duplicate key/);
+    expect(await as(JON, `update public.profile_photos set image = $2 where user_id = $1 returning user_id`, [ANE, PHOTO])).toHaveLength(0);
+    expect(await as(JON, `delete from public.profile_photos where user_id = $1 returning user_id`, [ANE])).toHaveLength(0);
+  });
+
+  it("quien no es miembro no puede subir foto", async () => {
+    await expect(
+      as(OUTSIDER, `insert into public.profile_photos (user_id, image) values ($1, $2)`, [OUTSIDER, PHOTO]),
+    ).rejects.toThrow(/row-level security|foreign key/);
+  });
+
+  it("solo se guardan imágenes pequeñas en base64", async () => {
+    for (const image of ["https://example.com/yo.png", "data:image/svg+xml;base64,PHN2Zz4=", `data:image/jpeg;base64,${"A".repeat(120_000)}`]) {
+      await expect(
+        as(JON, `insert into public.profile_photos (user_id, image) values ($1, $2)`, [JON, image]),
+      ).rejects.toThrow(/check constraint/);
+    }
+  });
+
+  it("al quitar la foto vuelve la inicial", async () => {
+    await as(ANE, `delete from public.profile_photos where user_id = $1`, [ANE]);
+    expect(await avatarOf(ANE)).toBeNull();
+  });
+
+  it("nadie puede llamar a la función que escribe la dirección de la foto", async () => {
+    for (const role of ["anon", "authenticated"]) {
+      const [row] = (
+        await db.query<{ ok: boolean }>(`select has_function_privilege($1, 'public.sync_avatar_url()', 'execute') as ok`, [role])
+      ).rows;
+      expect(row.ok).toBe(false);
+    }
+  });
+});

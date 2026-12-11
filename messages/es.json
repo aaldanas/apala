@@ -142,7 +142,18 @@
     "title": "Perfil",
     "settings": "Ajustes",
     "language": "Idioma",
-    "showWant": "Mostrar «Quiero leer» en el feed"
+    "showWant": "Mostrar «Quiero leer» en el feed",
+    "addPhoto": "Añadir foto",
+    "changePhoto": "Cambiar foto",
+    "removePhoto": "Quitar foto",
+    "photoFailed": "No se ha podido guardar la foto. Prueba con otra imagen.",
+    "bio": "Sobre ti",
+    "bioPlaceholder": "Cuéntales a tus amigas qué te gusta leer",
+    "bioCount": "{count}/{max}",
+    "save": "Guardar",
+    "saved": "Guardado",
+    "saveFailed": "No se ha podido guardar. Inténtalo de nuevo.",
+    "preview": "Ver mi perfil como lo ven los demás"
   },
   "Book": {
     "back": "Volver",
@@ -180,7 +191,9 @@
     "counts": "{read} leídos · {following} siguiendo · {followers} seguidores",
     "shelfOf": "La apala de {name}",
     "notFound": "Esta persona no está en Apala.",
-    "back": "Volver"
+    "back": "Volver",
+    "previewBanner": "Así ven tu perfil los demás.",
+    "previewBack": "Volver a mi perfil"
   },
   "Feed": {
     "title": "Feed",

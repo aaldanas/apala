@@ -29,6 +29,12 @@ describe("toFeedItems", () => {
     expect(item.comments.map((c) => c.id)).toEqual(["c1", "c2"]);
   });
 
+  it("lleva la foto de quien lo ha hecho, si tiene", () => {
+    expect(toFeedItems([row({})], "me")[0].avatarUrl).toBeNull();
+    const url = "/foto/ane?v=1";
+    expect(toFeedItems([row({ profiles: { display_name: "Ane", avatar_url: url } })], "me")[0].avatarUrl).toBe(url);
+  });
+
   it("empezar un libro no enseña la nota ni la reseña", () => {
     const [item] = toFeedItems([row({ kind: "started" })], "me");
     expect(item.rating).toBeNull();
@@ -52,7 +58,7 @@ describe("toFeedItems", () => {
 
 describe("FEED_SELECT", () => {
   it("pide el autor por su clave ajena, porque reactions crea un segundo camino a profiles", () => {
-    expect(FEED_SELECT).toContain("profiles!activities_user_id_fkey(display_name)");
+    expect(FEED_SELECT).toContain("profiles!activities_user_id_fkey(display_name, avatar_url)");
     // El único otro profiles(...) es el de los comentarios, que solo tienen un camino.
     expect(FEED_SELECT.match(/profiles\(/g)).toHaveLength(1);
     expect(FEED_SELECT).toContain("comments(id, user_id, body, created_at, profiles(display_name))");

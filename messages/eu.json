@@ -142,7 +142,18 @@
     "title": "Profila",
     "settings": "Ezarpenak",
     "language": "Hizkuntza",
-    "showWant": "«Irakurtzeko» jardueran erakutsi"
+    "showWant": "«Irakurtzeko» jardueran erakutsi",
+    "addPhoto": "Argazkia gehitu",
+    "changePhoto": "Argazkia aldatu",
+    "removePhoto": "Argazkia kendu",
+    "photoFailed": "Ezin izan da argazkia gorde. Saiatu beste irudi batekin.",
+    "bio": "Zuri buruz",
+    "bioPlaceholder": "Kontaiezu zure lagunei zer irakurtzea gustatzen zaizun",
+    "bioCount": "{count}/{max}",
+    "save": "Gorde",
+    "saved": "Gordeta",
+    "saveFailed": "Ezin izan da gorde. Saiatu berriro.",
+    "preview": "Ikusi nire profila besteek ikusten duten bezala"
   },
   "Book": {
     "back": "Itzuli",
@@ -180,7 +191,9 @@
     "counts": "{read} irakurrita · {following} jarraitzen · {followers} jarraitzaile",
     "shelfOf": "{name}(r)en apala",
     "notFound": "Pertsona hau ez dago Apalan.",
-    "back": "Itzuli"
+    "back": "Itzuli",
+    "previewBanner": "Horrela ikusten dute besteek zure profila.",
+    "previewBack": "Itzuli nire profilera"
   },
   "Feed": {
     "title": "Jarduera",

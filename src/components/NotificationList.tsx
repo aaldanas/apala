@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useFormatter, useNow, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import type { NotificationItem } from "@/lib/social/notifications";
+import { Avatar } from "./Avatar";
 
 type Props = { initial: NotificationItem[]; markRead: () => Promise<boolean> };
 
@@ -35,9 +36,7 @@ export function NotificationList({ initial, markRead }: Props) {
               href={href}
               className={`flex items-start gap-3 rounded-2xl border p-3.5 ${n.read ? "border-sand bg-paper-light" : "border-wood-light bg-paper"}`}
             >
-              <div aria-hidden="true" className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-moss text-sm font-semibold text-paper-light">
-                {n.actorName.slice(0, 1).toUpperCase()}
-              </div>
+              <Avatar name={n.actorName} url={n.actorAvatarUrl} />
               <div className="flex min-w-0 flex-1 flex-col gap-1">
                 <p className="text-sm leading-snug">
                   {t(n.kind, { name: n.actorName, title: n.title ?? "" })}

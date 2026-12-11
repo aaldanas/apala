@@ -49,6 +49,8 @@ export type ProfileBook = {
 export type PersonProfile = {
   id: string;
   name: string;
+  bio: string | null;
+  avatarUrl: string | null;
   following: boolean;
   followers: number;
   followingCount: number;
@@ -57,7 +59,7 @@ export type PersonProfile = {
 
 /** Perfil de otro miembro: contadores, si lo sigues y su apala (solo lectura). */
 export async function getPersonProfile(supabase: SupabaseClient, me: string, id: string): Promise<PersonProfile | null> {
-  const { data: profile } = await supabase.from("profiles").select("id, display_name").eq("id", id).maybeSingle();
+  const { data: profile } = await supabase.from("profiles").select("id, display_name, bio, avatar_url").eq("id", id).maybeSingle();
   if (!profile) return null;
 
   const [followers, followingCount, mine, books] = await Promise.all([
@@ -78,6 +80,8 @@ export async function getPersonProfile(supabase: SupabaseClient, me: string, id:
   return {
     id: profile.id,
     name: profile.display_name,
+    bio: profile.bio,
+    avatarUrl: profile.avatar_url,
     following: !!mine.data,
     followers: followers.count ?? 0,
     followingCount: followingCount.count ?? 0,
@@ -103,6 +107,7 @@ export type FeedItem = {
   createdAt: string;
   userId: string;
   name: string;
+  avatarUrl: string | null;
   bookId: string;
   title: string;
   authors: string[];
@@ -120,7 +125,7 @@ export type ActivityRow = {
   kind: ActivityKind;
   created_at: string;
   user_id: string;
-  profiles: { display_name: string } | null;
+  profiles: { display_name: string; avatar_url?: string | null } | null;
   user_books: {
     book_id: string;
     rating: number | string | null;
@@ -145,6 +150,7 @@ export function toFeedItems(rows: ActivityRow[], me: string): FeedItem[] {
         createdAt: r.created_at,
         userId: r.user_id,
         name: r.profiles?.display_name ?? "",
+        avatarUrl: r.profiles?.avatar_url ?? null,
         bookId: ub.book_id,
         title: ub.books!.title,
         authors: ub.books!.authors,
@@ -167,7 +173,7 @@ export function toFeedItems(rows: ActivityRow[], me: string): FeedItem[] {
  * (PGRST201). Por eso el autor se pide por su clave ajena: activities_user_id_fkey.
  */
 export const FEED_SELECT =
-  "id, kind, created_at, user_id, profiles!activities_user_id_fkey(display_name), user_books(book_id, rating, review, review_has_spoilers, books(title, authors, cover_url)), reactions(user_id), comments(id, user_id, body, created_at, profiles(display_name))";
+  "id, kind, created_at, user_id, profiles!activities_user_id_fkey(display_name, avatar_url), user_books(book_id, rating, review, review_has_spoilers, books(title, authors, cover_url)), reactions(user_id), comments(id, user_id, body, created_at, profiles(display_name))";
 
 /** Actividad reciente de la gente a la que sigues (RF-17). */
 export async function getFeed(supabase: SupabaseClient, me: string): Promise<FeedItem[]> {

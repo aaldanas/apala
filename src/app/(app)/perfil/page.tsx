@@ -1,8 +1,12 @@
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { createInvite, getActiveInvite, revokeInvite, signOut } from "@/app/actions/auth";
+import { removePhoto, setBio, setPhoto } from "@/app/actions/profile";
 import { setShowWantInFeed } from "@/app/actions/social";
+import { BioForm } from "@/components/BioForm";
 import { InviteCard } from "@/components/InviteCard";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { PhotoPicker } from "@/components/PhotoPicker";
 import { Toggle } from "@/components/Toggle";
 import { getViewer } from "@/lib/auth/viewer";
 
@@ -15,12 +19,14 @@ export default async function ProfilePage() {
   return (
     <main className="flex flex-1 flex-col gap-5 px-5 pt-5 pb-6">
       <span className="font-display text-xl font-medium italic text-wood-light">apala</span>
-      <div className="flex items-center gap-4">
-        <div aria-hidden="true" className="flex h-16 w-16 items-center justify-center rounded-full bg-wood-light font-display text-2xl font-semibold text-paper-light">
-          {viewer.displayName.slice(0, 1).toUpperCase()}
-        </div>
-        <h1 className="font-display text-2xl font-semibold">{viewer.displayName}</h1>
-      </div>
+      <PhotoPicker name={viewer.displayName} initial={viewer.avatarUrl} setPhoto={setPhoto} removePhoto={removePhoto} />
+      <BioForm initial={viewer.bio} setBio={setBio} />
+      <Link
+        href={`/persona/${viewer.userId}?vista=previa`}
+        className="flex min-h-11 items-center justify-center rounded-full border border-wood-light text-sm font-semibold text-wood"
+      >
+        {t("Profile.preview")}
+      </Link>
       <InviteCard initial={invite} createInvite={createInvite} revokeInvite={revokeInvite} />
       <section className="flex flex-col gap-3.5">
         <h2 className="text-xs font-semibold uppercase tracking-[.08em] text-wood">{t("Profile.settings")}</h2>

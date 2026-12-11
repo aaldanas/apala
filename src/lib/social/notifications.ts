@@ -9,6 +9,7 @@ export type NotificationItem = {
   read: boolean;
   actorId: string;
   actorName: string;
+  actorAvatarUrl: string | null;
   bookId: string | null;
   title: string | null;
   comment: string | null;
@@ -20,7 +21,7 @@ export type NotificationRow = {
   created_at: string;
   read_at: string | null;
   actor_id: string;
-  profiles: { display_name: string } | null;
+  profiles: { display_name: string; avatar_url?: string | null } | null;
   activities: { user_books: { book_id: string; books: { title: string } | null } | null } | null;
   comments: { body: string } | null;
 };
@@ -30,7 +31,7 @@ export type NotificationRow = {
  * y quién lo provoca), así que el nombre se pide por la de quién lo provoca.
  */
 export const NOTIFICATIONS_SELECT =
-  "id, kind, created_at, read_at, actor_id, profiles!notifications_actor_id_fkey(display_name), activities(user_books(book_id, books(title))), comments(body)";
+  "id, kind, created_at, read_at, actor_id, profiles!notifications_actor_id_fkey(display_name, avatar_url), activities(user_books(book_id, books(title))), comments(body)";
 
 export function toNotificationItems(rows: NotificationRow[]): NotificationItem[] {
   return rows
@@ -44,6 +45,7 @@ export function toNotificationItems(rows: NotificationRow[]): NotificationItem[]
         read: r.read_at !== null,
         actorId: r.actor_id,
         actorName: r.profiles?.display_name ?? "",
+        actorAvatarUrl: r.profiles?.avatar_url ?? null,
         bookId: ub?.book_id ?? null,
         title: ub?.books?.title ?? null,
         comment: r.comments?.body ?? null,

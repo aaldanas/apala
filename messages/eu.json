@@ -39,7 +39,7 @@
     "error": "Ezin izan dizugu esteka bidali. Saiatu berriro.",
     "logout": "Saioa itxi",
     "inviteOnly": "Apala gonbidapenarekin bakarrik erabil daiteke. Gonbidatu bazaituzte, ireki bidali dizuten esteka.",
-    "wait": "Esteka bat bidali dizugu duela gutxi. Itxaron minutu bat eta saiatu berriro.",
+    "wait": "Supabasek orduko posta gutxi batzuk bakarrik bidaltzen ditu, eta jada bidali dira. Itxaron pixka bat edo sartu Googlerekin.",
     "linkError": "Esteka iraungita dago edo erabilita dago. Eskatu berri bat hemen behean.",
     "privacy": "Pribatutasun-politika"
   },
@@ -106,7 +106,8 @@
     "peopleLabel": "Pertsonak bilatu",
     "peoplePlaceholder": "Izena",
     "noPeople": "Ez dago izen hori duen inor.",
-    "readCount": "{count, plural, =0 {Libururik irakurri gabe} one {Liburu # irakurrita} other {# liburu irakurrita}}"
+    "readCount": "{count, plural, =0 {Libururik irakurri gabe} one {Liburu # irakurrita} other {# liburu irakurrita}}",
+    "manualLink": "Ez da agertzen? Gehitu eskuz"
   },
   "Shelf": {
     "empty": "Ezer ez hemen",
@@ -136,7 +137,10 @@
     "detail": "Fitxa ikusi"
   },
   "Profile": {
-    "title": "Profila"
+    "title": "Profila",
+    "settings": "Ezarpenak",
+    "language": "Hizkuntza",
+    "showWant": "«Irakurtzeko» jardueran erakutsi"
   },
   "Book": {
     "back": "Itzuli",
@@ -192,5 +196,19 @@
     "send": "Bidali",
     "deleteComment": "Iruzkina ezabatu",
     "error": "Ezin izan da gorde. Saiatu berriro."
+  },
+  "Manual": {
+    "back": "Bilaketara itzuli",
+    "heading": "Eskuz gehitu",
+    "intro": "Katalogoan agertzen ez diren liburuentzat. «Irakurtzeko» apalean gordeko da, eta gero mugitu ahal izango duzu.",
+    "title": "Izenburua",
+    "titleError": "Idatzi izenburua.",
+    "authors": "Egilea",
+    "authorsHint": "Bat baino gehiago badira, bereizi komaz.",
+    "year": "Urtea",
+    "pages": "Orrialdeak",
+    "numberError": "Zenbaki bat izan behar du.",
+    "submit": "Nire apalera gehitu",
+    "failed": "Ezin izan da gorde. Saiatu berriro."
   }
 }

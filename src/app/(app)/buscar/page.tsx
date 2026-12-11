@@ -59,6 +59,14 @@ export default async function SearchPage(props: PageProps<"/buscar">) {
     <SearchShell query={query} people={false}>
       {failed && <p role="alert" className="text-sm text-brick">{t("error")}</p>}
       {query && !failed && results.length === 0 && <p className="text-sm text-ink-soft">{t("noResults", { query })}</p>}
+      {query && !failed && (
+        <Link
+          href={`/buscar/nuevo?titulo=${encodeURIComponent(query)}`}
+          className="flex min-h-11 items-center text-sm font-semibold text-wood underline"
+        >
+          {t("manualLink")}
+        </Link>
+      )}
 
       <ul className="flex flex-col">
         {results.map((book) => {

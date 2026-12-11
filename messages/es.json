@@ -40,7 +40,8 @@
     "logout": "Cerrar sesión",
     "inviteOnly": "Apala funciona solo con invitación. Si te han invitado, abre el enlace que te pasaron.",
     "wait": "Ya te hemos enviado un enlace hace un momento. Espera un minuto y vuelve a intentarlo.",
-    "linkError": "El enlace ha caducado o ya se ha usado. Pide uno nuevo aquí abajo."
+    "linkError": "El enlace ha caducado o ya se ha usado. Pide uno nuevo aquí abajo.",
+    "privacy": "Política de privacidad"
   },
   "Invite": {
     "invitedBy": "{name} te ha invitado",
@@ -57,5 +58,22 @@
     "copy": "Copiar enlace",
     "copied": "Enlace copiado",
     "createError": "No se ha podido crear la invitación. Inténtalo de nuevo."
+  },
+  "Privacy": {
+    "title": "Política de privacidad",
+    "updated": "Última actualización: 11 de diciembre de 2026",
+    "intro": "Apala es una app personal y sin ánimo de lucro para compartir lecturas con un grupo de amigos. Solo se entra con invitación.",
+    "dataTitle": "Qué datos guardamos",
+    "data": "Tu email y, si entras con Google, tu nombre y foto de perfil de Google. También el nombre que eliges en Apala y lo que añades: tus libros, su estado, valoraciones, reseñas, comentarios, reacciones y a quién sigues.",
+    "useTitle": "Para qué los usamos",
+    "use": "Solo para que Apala funcione: iniciar tu sesión y mostrar tu apala y tu actividad a los demás miembros. No hay publicidad, no hacemos perfiles y no vendemos ni cedemos datos a nadie.",
+    "whoTitle": "Quién puede verlos",
+    "who": "Los demás miembros de Apala ven tu nombre, tu apala, tus reseñas y tu actividad. Tu email no se muestra a nadie. Lo que marques en «Quiero leer» solo aparece en el feed si lo permites en tus ajustes.",
+    "whereTitle": "Dónde se guardan",
+    "where": "Los datos se guardan en Supabase (base de datos y login) y la app se sirve desde Vercel. Si entras con Google, Google solo nos facilita tu nombre, email y foto.",
+    "rightsTitle": "Tus derechos",
+    "rights": "Puedes pedir en cualquier momento ver, corregir o borrar tus datos y tu cuenta. Escribe a quien te invitó o abre una incidencia en el repositorio del proyecto.",
+    "contact": "Repositorio del proyecto",
+    "back": "Volver"
   }
 }

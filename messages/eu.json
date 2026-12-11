@@ -40,7 +40,8 @@
     "logout": "Saioa itxi",
     "inviteOnly": "Apala gonbidapenarekin bakarrik erabil daiteke. Gonbidatu bazaituzte, ireki bidali dizuten esteka.",
     "wait": "Esteka bat bidali dizugu duela gutxi. Itxaron minutu bat eta saiatu berriro.",
-    "linkError": "Esteka iraungita dago edo erabilita dago. Eskatu berri bat hemen behean."
+    "linkError": "Esteka iraungita dago edo erabilita dago. Eskatu berri bat hemen behean.",
+    "privacy": "Pribatutasun-politika"
   },
   "Invite": {
     "invitedBy": "{name}(e)k gonbidatu zaitu",
@@ -57,5 +58,22 @@
     "copy": "Kopiatu esteka",
     "copied": "Esteka kopiatuta",
     "createError": "Ezin izan da gonbidapena sortu. Saiatu berriro."
+  },
+  "Privacy": {
+    "title": "Pribatutasun-politika",
+    "updated": "Azken eguneratzea: 2026ko abenduaren 11",
+    "intro": "Apala aplikazio pertsonala eta irabazi-asmorik gabekoa da, lagun talde batekin irakurketak partekatzeko. Gonbidapenarekin bakarrik sartzen da.",
+    "dataTitle": "Zer datu gordetzen ditugun",
+    "data": "Zure emaila eta, Googlerekin sartzen bazara, Googleko zure izena eta profileko argazkia. Baita Apalan aukeratzen duzun izena eta gehitzen duzuna ere: zure liburuak, haien egoera, balorazioak, iruzkinak, erreakzioak eta nori jarraitzen diozun.",
+    "useTitle": "Zertarako erabiltzen ditugun",
+    "use": "Apalak funtziona dezan bakarrik: zure saioa hasteko eta zure apala eta jarduera gainerako kideei erakusteko. Ez dago publizitaterik, ez dugu profilik egiten eta ez dugu daturik saltzen edo lagatzen.",
+    "whoTitle": "Nork ikus ditzakeen",
+    "who": "Apalako beste kideek zure izena, zure apala, zure iruzkinak eta zure jarduera ikusten dituzte. Zure emaila ez zaio inori erakusten. «Irakurtzeko» markatzen duzuna jardueran agertzen da zure ezarpenetan baimentzen baduzu bakarrik.",
+    "whereTitle": "Non gordetzen diren",
+    "where": "Datuak Supabasen gordetzen dira (datu-basea eta saio-hasiera) eta aplikazioa Verceletik zerbitzatzen da. Googlerekin sartzen bazara, Googlek zure izena, emaila eta argazkia bakarrik ematen dizkigu.",
+    "rightsTitle": "Zure eskubideak",
+    "rights": "Edozein unetan eska dezakezu zure datuak eta kontua ikustea, zuzentzea edo ezabatzea. Idatzi gonbidatu zintuenari edo ireki gorabehera bat proiektuaren biltegian.",
+    "contact": "Proiektuaren biltegia",
+    "back": "Itzuli"
   }
 }

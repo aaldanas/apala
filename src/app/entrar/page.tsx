@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { LoginForm } from "@/components/LoginForm";
@@ -20,6 +21,9 @@ export default async function LoginPage(props: PageProps<"/entrar">) {
       )}
       <LoginForm />
       <p className="text-sm leading-relaxed text-ink-soft">{t("inviteOnly")}</p>
+      <Link href="/privacidad" className="text-sm font-medium text-wood underline">
+        {t("privacy")}
+      </Link>
     </Screen>
   );
 }

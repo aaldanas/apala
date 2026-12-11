@@ -1,0 +1,27 @@
+{
+  "App": {
+    "name": "apala",
+    "tagline": "Zure liburutegi digitala, lagunekin partekatzeko."
+  },
+  "Language": {
+    "label": "Hizkuntza",
+    "es": "Castellano",
+    "eu": "Euskara"
+  },
+  "Shelves": {
+    "title": "Nire liburuak",
+    "inYourShelf": "Zure apalean",
+    "want": "Irakurtzeko",
+    "reading": "Irakurtzen",
+    "read": "Irakurrita",
+    "left": "Utzitakoak",
+    "count": "{count, plural, =0 {Libururik ez} one {Liburu #} other {# liburu}}"
+  },
+  "Rating": {
+    "label": "Balorazioa",
+    "value": "{value} izar 5etik"
+  },
+  "Home": {
+    "underConstruction": "Apala muntatzen ari gara. Laster sartu ahal izango zara zure gonbidapenarekin."
+  }
+}

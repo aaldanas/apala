@@ -36,7 +36,15 @@ export async function setFollowing(supabase: SupabaseClient, me: string, other: 
   if (error) throw error;
 }
 
-export type ProfileBook = { id: string; bookId: string; status: ShelfStatus; position: number; title: string; authors: string[] };
+export type ProfileBook = {
+  id: string;
+  bookId: string;
+  status: ShelfStatus;
+  position: number;
+  title: string;
+  authors: string[];
+  pages: number | null;
+};
 
 export type PersonProfile = {
   id: string;
@@ -56,10 +64,17 @@ export async function getPersonProfile(supabase: SupabaseClient, me: string, id:
     supabase.from("follows").select("follower_id", { count: "exact", head: true }).eq("followed_id", id),
     supabase.from("follows").select("followed_id", { count: "exact", head: true }).eq("follower_id", id),
     supabase.from("follows").select("followed_id").eq("follower_id", me).eq("followed_id", id).maybeSingle(),
-    supabase.from("user_books").select("id, book_id, status, position, books(title, authors)").eq("user_id", id).order("position"),
+    supabase.from("user_books").select("id, book_id, status, position, edition_pages, books(title, authors, page_count)").eq("user_id", id).order("position"),
   ]);
 
-  type Row = { id: string; book_id: string; status: ShelfStatus; position: number; books: { title: string; authors: string[] } };
+  type Row = {
+    id: string;
+    book_id: string;
+    status: ShelfStatus;
+    position: number;
+    edition_pages: number | null;
+    books: { title: string; authors: string[]; page_count: number | null };
+  };
   return {
     id: profile.id,
     name: profile.display_name,
@@ -73,6 +88,7 @@ export async function getPersonProfile(supabase: SupabaseClient, me: string, id:
       position: r.position,
       title: r.books.title,
       authors: r.books.authors,
+      pages: r.edition_pages ?? r.books.page_count,
     })),
   };
 }

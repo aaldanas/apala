@@ -3,10 +3,13 @@ export const INVITE_COOKIE = "apala_invite";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-/** Los códigos de invitación son UUID; cualquier otra cosa se descarta sin consultar la base de datos. */
-export function isInviteCode(value: unknown): value is string {
+/** ¿Es un UUID? Los ids de Apala lo son; cualquier otra cosa se descarta sin consultar la base de datos. */
+export function isUuid(value: unknown): value is string {
   return typeof value === "string" && UUID.test(value);
 }
+
+/** Los códigos de invitación son UUID. */
+export const isInviteCode = isUuid;
 
 export function inviteUrl(origin: string, code: string): string {
   return `${origin.replace(/\/$/, "")}/invitacion/${code}`;

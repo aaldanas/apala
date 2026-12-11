@@ -118,9 +118,39 @@
     "remove": "Kendu nire apaletik",
     "removeQuestion": "«{title}» zure apaletik kendu?",
     "removeHint": "Zure nota, iruzkina eta jarduerako sarrerak ere ezabatuko dira.",
-    "removeConfirm": "Kendu"
+    "removeConfirm": "Kendu",
+    "rate": "Baloratu",
+    "detail": "Fitxa ikusi"
   },
   "Profile": {
     "title": "Profila"
+  },
+  "Book": {
+    "back": "Itzuli",
+    "pages": "{pages} orrialde",
+    "notInShelf": "Oraindik ez dago zure apalean.",
+    "add": "Gehitu +",
+    "yourRating": "Zure nota",
+    "noRating": "Notarik gabe oraindik",
+    "openNotebook": "Koadernoa ireki",
+    "friendsTitle": "Zure lagunak",
+    "nobody": "Zure lagunetako inork ez du oraindik irakurri.",
+    "spoiler": "Spoilerrak ditu. Ukitu irakurtzeko.",
+    "notFound": "Liburu hau ez dago edo jada ez dago Apalan."
+  },
+  "Notebook": {
+    "title": "Koadernoa",
+    "started": "{date}(e)an hasia",
+    "finished": "{date}(e)an amaitua",
+    "left": "Utzia",
+    "rating": "Nire nota",
+    "clear": "Nota kendu",
+    "review": "Nire iruzkina",
+    "placeholder": "Zer iruditu zaizu?",
+    "spoiler": "Spoilerrak ditu",
+    "save": "Koadernoan gorde",
+    "saving": "Gordetzen…",
+    "saved": "Gordeta",
+    "error": "Ezin izan da gorde. Saiatu berriro."
   }
 }

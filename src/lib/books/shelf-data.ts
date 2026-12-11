@@ -5,6 +5,7 @@ import { positionFor, type ShelfStatus } from "./shelves";
 /** Un libro en la apala del usuario, tal como lo necesita la interfaz. */
 export type ShelfItem = {
   id: string;
+  bookId: string;
   status: ShelfStatus;
   position: number;
   title: string;
@@ -17,6 +18,7 @@ export type ShelfItem = {
 
 type Row = {
   id: string;
+  book_id: string;
   status: ShelfStatus;
   position: number;
   edition_pages: number | null;
@@ -26,12 +28,13 @@ type Row = {
 export async function getMyShelf(supabase: SupabaseClient, userId: string): Promise<ShelfItem[]> {
   const { data, error } = await supabase
     .from("user_books")
-    .select("id, status, position, edition_pages, books(title, authors, cover_url, page_count, external_id)")
+    .select("id, book_id, status, position, edition_pages, books(title, authors, cover_url, page_count, external_id)")
     .eq("user_id", userId)
     .order("position");
   if (error) throw error;
   return ((data ?? []) as unknown as Row[]).map((r) => ({
     id: r.id,
+    bookId: r.book_id,
     status: r.status,
     position: r.position,
     title: r.books.title,

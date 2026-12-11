@@ -118,9 +118,39 @@
     "remove": "Quitar de mi apala",
     "removeQuestion": "¿Quitar «{title}» de tu apala?",
     "removeHint": "Se borrarán también tu nota, tu reseña y su actividad en el feed.",
-    "removeConfirm": "Quitar"
+    "removeConfirm": "Quitar",
+    "rate": "Valorar",
+    "detail": "Ver ficha"
   },
   "Profile": {
     "title": "Perfil"
+  },
+  "Book": {
+    "back": "Volver",
+    "pages": "{pages} páginas",
+    "notInShelf": "Todavía no está en tu apala.",
+    "add": "Añadir +",
+    "yourRating": "Tu nota",
+    "noRating": "Sin nota todavía",
+    "openNotebook": "Abrir cuaderno",
+    "friendsTitle": "Tus amigos",
+    "nobody": "Ningún amigo lo ha leído todavía.",
+    "spoiler": "Contiene spoilers. Toca para leer.",
+    "notFound": "Este libro no existe o ya no está en Apala."
+  },
+  "Notebook": {
+    "title": "Cuaderno",
+    "started": "Empezado el {date}",
+    "finished": "Terminado el {date}",
+    "left": "Dejado",
+    "rating": "Mi nota",
+    "clear": "Quitar nota",
+    "review": "Mi reseña",
+    "placeholder": "¿Qué te ha parecido?",
+    "spoiler": "Contiene spoilers",
+    "save": "Guardar en el cuaderno",
+    "saving": "Guardando…",
+    "saved": "Guardado",
+    "error": "No se ha podido guardar. Inténtalo de nuevo."
   }
 }

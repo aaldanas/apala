@@ -86,7 +86,8 @@
     "label": "Principal",
     "search": "Buscar",
     "shelf": "Mis libros",
-    "profile": "Perfil"
+    "profile": "Perfil",
+    "feed": "Feed"
   },
   "Search": {
     "title": "Buscar",
@@ -99,7 +100,13 @@
     "added": "En tu apala",
     "addAria": "Añadir {title} a Quiero leer",
     "addError": "No se ha podido añadir",
-    "by": "de {authors}"
+    "by": "de {authors}",
+    "books": "Libros",
+    "people": "Personas",
+    "peopleLabel": "Buscar personas",
+    "peoplePlaceholder": "Nombre",
+    "noPeople": "No hay nadie con ese nombre.",
+    "readCount": "{count, plural, =0 {Ningún libro leído} one {# libro leído} other {# libros leídos}}"
   },
   "Shelf": {
     "empty": "Nada por aquí",
@@ -157,6 +164,33 @@
     "save": "Guardar en el cuaderno",
     "saving": "Guardando…",
     "saved": "Guardado",
+    "error": "No se ha podido guardar. Inténtalo de nuevo."
+  },
+  "People": {
+    "follow": "Seguir",
+    "following": "Siguiendo",
+    "followAria": "Seguir a {name}",
+    "unfollowAria": "Dejar de seguir a {name}",
+    "counts": "{read} leídos · {following} siguiendo · {followers} seguidores",
+    "shelfOf": "La apala de {name}",
+    "notFound": "Esta persona no está en Apala.",
+    "back": "Volver"
+  },
+  "Feed": {
+    "title": "Feed",
+    "empty": "Todavía no sigues a nadie, o tus amigos aún no han movido ningún libro.",
+    "findPeople": "Buscar personas",
+    "wants": "quiere leer",
+    "started": "ha empezado a leer",
+    "finished": "ha terminado",
+    "left": "ha dejado",
+    "reviewed": "ha reseñado",
+    "like": "Me gusta, {count}",
+    "comments": "Comentarios, {count}",
+    "commentLabel": "Escribe un comentario",
+    "commentPlaceholder": "Comenta…",
+    "send": "Enviar",
+    "deleteComment": "Borrar comentario",
     "error": "No se ha podido guardar. Inténtalo de nuevo."
   }
 }

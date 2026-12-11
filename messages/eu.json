@@ -86,7 +86,8 @@
     "label": "Nagusia",
     "search": "Bilatu",
     "shelf": "Nire liburuak",
-    "profile": "Profila"
+    "profile": "Profila",
+    "feed": "Jarduera"
   },
   "Search": {
     "title": "Bilatu",
@@ -99,7 +100,13 @@
     "added": "Zure apalean",
     "addAria": "Gehitu {title} Irakurtzeko apalera",
     "addError": "Ezin izan da gehitu",
-    "by": "{authors}"
+    "by": "{authors}",
+    "books": "Liburuak",
+    "people": "Pertsonak",
+    "peopleLabel": "Pertsonak bilatu",
+    "peoplePlaceholder": "Izena",
+    "noPeople": "Ez dago izen hori duen inor.",
+    "readCount": "{count, plural, =0 {Libururik irakurri gabe} one {Liburu # irakurrita} other {# liburu irakurrita}}"
   },
   "Shelf": {
     "empty": "Ezer ez hemen",
@@ -157,6 +164,33 @@
     "save": "Koadernoan gorde",
     "saving": "Gordetzen…",
     "saved": "Gordeta",
+    "error": "Ezin izan da gorde. Saiatu berriro."
+  },
+  "People": {
+    "follow": "Jarraitu",
+    "following": "Jarraitzen",
+    "followAria": "{name} jarraitu",
+    "unfollowAria": "{name} jarraitzeari utzi",
+    "counts": "{read} irakurrita · {following} jarraitzen · {followers} jarraitzaile",
+    "shelfOf": "{name}(r)en apala",
+    "notFound": "Pertsona hau ez dago Apalan.",
+    "back": "Itzuli"
+  },
+  "Feed": {
+    "title": "Jarduera",
+    "empty": "Oraindik ez diozu inori jarraitzen, edo zure lagunek ez dute libururik mugitu.",
+    "findPeople": "Pertsonak bilatu",
+    "wants": "irakurri nahi du",
+    "started": "irakurtzen hasi da",
+    "finished": "amaitu du",
+    "left": "utzi du",
+    "reviewed": "iruzkindu du",
+    "like": "Gustatzen zait, {count}",
+    "comments": "Iruzkinak, {count}",
+    "commentLabel": "Idatzi iruzkin bat",
+    "commentPlaceholder": "Iruzkindu…",
+    "send": "Bidali",
+    "deleteComment": "Iruzkina ezabatu",
     "error": "Ezin izan da gorde. Saiatu berriro."
   }
 }

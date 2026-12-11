@@ -197,6 +197,24 @@ describe("apalas", () => {
   });
 });
 
+describe("seguir", () => {
+  it("cada uno decide a quién sigue, sin solicitud", async () => {
+    await as(MAITE, `insert into public.follows (follower_id, followed_id) values ($1, $2)`, [MAITE, ANE]);
+    expect(await as(ANE, `select * from public.follows where follower_id = $1 and followed_id = $2`, [MAITE, ANE])).toHaveLength(1);
+  });
+
+  it("nadie puede hacer que otro siga a alguien ni quitarle a quién sigue", async () => {
+    await expect(
+      as(JON, `insert into public.follows (follower_id, followed_id) values ($1, $2)`, [IKER, ANE]),
+    ).rejects.toThrow(/row-level security/);
+    expect(await as(JON, `delete from public.follows where follower_id = $1 returning follower_id`, [MAITE])).toHaveLength(0);
+  });
+
+  it("nadie se sigue a sí mismo", async () => {
+    await expect(as(ANE, `insert into public.follows (follower_id, followed_id) values ($1, $1)`, [ANE])).rejects.toThrow(/check/);
+  });
+});
+
 describe("quitar libros", () => {
   it("nadie puede quitar libros de la apala de otro", async () => {
     expect(await as(JON, `delete from public.user_books where user_id = $1 returning id`, [ANE])).toHaveLength(0);

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 const ITEMS = [
+  { href: "/feed", key: "feed", icon: <path d="M4 6h16M4 12h16M4 18h10" /> },
   { href: "/buscar", key: "search", icon: <><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></> },
   { href: "/apala", key: "shelf", icon: <path d="M5 4v15M9 6v13M13 4v15M16 7l3.5 11.5M3 20h18" /> },
   { href: "/perfil", key: "profile", icon: <><circle cx="12" cy="8.5" r="3.8" /><path d="M4.5 20c1.3-3.6 4.1-5.4 7.5-5.4s6.2 1.8 7.5 5.4" /></> },
@@ -16,7 +17,7 @@ export function BottomNav() {
 
   return (
     <nav aria-label={t("label")} className="sticky bottom-0 z-10 border-t border-line bg-paper-light pb-[max(env(safe-area-inset-bottom),14px)] pt-1.5">
-      <ul className="mx-auto grid max-w-md grid-cols-3">
+      <ul className="mx-auto grid max-w-md grid-cols-4">
         {ITEMS.map((item) => {
           const current = pathname.startsWith(item.href);
           return (

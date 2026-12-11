@@ -8,7 +8,7 @@ import { getViewer } from "@/lib/auth/viewer";
 export default async function Home() {
   const viewer = await getViewer();
   if (viewer.state === "no-profile") redirect("/bienvenida");
-  if (viewer.state === "member") redirect("/apala");
+  if (viewer.state === "member") redirect("/feed");
   const t = await getTranslations();
 
   return (

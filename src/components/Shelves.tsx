@@ -153,7 +153,7 @@ export function Shelves({ items, move, reorder, remove }: Props) {
 function Book({ book, open, onTap }: { book: ShelfItem; open: boolean; onTap: () => void }) {
   const t = useTranslations("Shelf");
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: book.id });
-  const spine = spineStyle(book.externalId ?? book.id);
+  const spine = spineStyle(book.externalId ?? book.id, book.pages);
   const authors = book.authors.join(", ");
   const style = {
     transform: CSS.Transform.toString(transform),

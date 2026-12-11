@@ -18,9 +18,20 @@ function hash(text: string): number {
   return h;
 }
 
-/** Color, ancho y alto del lomo, siempre iguales para el mismo libro. */
-export function spineStyle(seed: string) {
+/** Grosor mínimo y máximo de un lomo en píxeles: fácil de tocar y sin ocupar media balda. */
+export const SPINE_MIN = 22;
+export const SPINE_MAX = 56;
+const SPINE_UNKNOWN = 34;
+
+/** Grosor según las páginas: más ancho cuanto más largo es el libro. Sin páginas, un grosor intermedio. */
+export function spineWidth(pages: number | null | undefined): number {
+  if (!pages || pages <= 0) return SPINE_UNKNOWN;
+  return Math.round(Math.min(SPINE_MAX, Math.max(SPINE_MIN, 18 + pages * 0.045)));
+}
+
+/** Color, ancho y alto del lomo. El color y el alto son siempre iguales para el mismo libro; el ancho sale de sus páginas. */
+export function spineStyle(seed: string, pages?: number | null) {
   const h = hash(seed);
   const [background, ink] = SPINES[h % SPINES.length];
-  return { background, ink, width: 30 + (h % 5) * 4, height: 104 + ((h >> 3) % 4) * 6 };
+  return { background, ink, width: spineWidth(pages), height: 104 + ((h >> 3) % 4) * 6 };
 }

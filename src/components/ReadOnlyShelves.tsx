@@ -20,13 +20,13 @@ export async function ReadOnlyShelves({ books }: { books: ProfileBook[] }) {
             <div className="mx-2 flex h-28 items-end gap-[3px] overflow-x-auto rounded-t-md bg-paper-shelf px-3 pt-2.5 [scrollbar-width:none]">
               {shelf.length === 0 && <span className="self-center pb-2.5 font-display text-sm italic text-ink-soft">{t("Shelf.empty")}</span>}
               {shelf.map((b) => {
-                const spine = spineStyle(b.bookId);
+                const spine = spineStyle(b.bookId, b.pages);
                 return (
                   <Link
                     key={b.id}
                     href={`/libro/${b.bookId}`}
                     aria-label={`${b.title}, ${b.authors.join(", ")}`}
-                    style={{ background: spine.background, color: spine.ink, width: spine.width - 4, height: spine.height - 24 }}
+                    style={{ background: spine.background, color: spine.ink, width: Math.max(20, Math.round(spine.width * 0.85)), height: spine.height - 24 }}
                     className="flex flex-none items-center justify-center rounded-[3px_3px_1px_1px] py-2 shadow-[inset_-4px_0_0_rgba(0,0,0,.14),inset_2px_0_0_rgba(255,255,255,.14)]"
                   >
                     <span

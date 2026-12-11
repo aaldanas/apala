@@ -39,7 +39,7 @@
     "error": "No hemos podido enviarte el enlace. Inténtalo de nuevo.",
     "logout": "Cerrar sesión",
     "inviteOnly": "Apala funciona solo con invitación. Si te han invitado, abre el enlace que te pasaron.",
-    "wait": "Ya te hemos enviado un enlace hace un momento. Espera un minuto y vuelve a intentarlo.",
+    "wait": "Supabase solo deja enviar unos pocos correos por hora y ya se han enviado. Espera un rato o entra con Google.",
     "linkError": "El enlace ha caducado o ya se ha usado. Pide uno nuevo aquí abajo.",
     "privacy": "Política de privacidad"
   },
@@ -106,7 +106,8 @@
     "peopleLabel": "Buscar personas",
     "peoplePlaceholder": "Nombre",
     "noPeople": "No hay nadie con ese nombre.",
-    "readCount": "{count, plural, =0 {Ningún libro leído} one {# libro leído} other {# libros leídos}}"
+    "readCount": "{count, plural, =0 {Ningún libro leído} one {# libro leído} other {# libros leídos}}",
+    "manualLink": "¿No aparece? Añádelo a mano"
   },
   "Shelf": {
     "empty": "Nada por aquí",
@@ -136,7 +137,10 @@
     "detail": "Ver ficha"
   },
   "Profile": {
-    "title": "Perfil"
+    "title": "Perfil",
+    "settings": "Ajustes",
+    "language": "Idioma",
+    "showWant": "Mostrar «Quiero leer» en el feed"
   },
   "Book": {
     "back": "Volver",
@@ -192,5 +196,19 @@
     "send": "Enviar",
     "deleteComment": "Borrar comentario",
     "error": "No se ha podido guardar. Inténtalo de nuevo."
+  },
+  "Manual": {
+    "back": "Volver a buscar",
+    "heading": "Añadir a mano",
+    "intro": "Para libros que no aparecen en el catálogo. Se guardará en «Quiero leer» y podrás moverlo después.",
+    "title": "Título",
+    "titleError": "Escribe el título.",
+    "authors": "Autor o autora",
+    "authorsHint": "Si son varios, sepáralos con comas.",
+    "year": "Año",
+    "pages": "Páginas",
+    "numberError": "Tiene que ser un número.",
+    "submit": "Añadir a mi apala",
+    "failed": "No se ha podido guardar. Inténtalo de nuevo."
   }
 }

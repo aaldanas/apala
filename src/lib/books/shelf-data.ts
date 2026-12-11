@@ -138,3 +138,34 @@ export async function removeFromShelf(supabase: SupabaseClient, userId: string, 
   const { error } = await supabase.from("user_books").delete().eq("id", userBookId).eq("user_id", userId);
   if (error) throw error;
 }
+
+/** Guarda un libro que no está en el catálogo (source «manual») y lo pone en «Quiero leer». Devuelve su id. */
+export async function addManualToShelf(
+  supabase: SupabaseClient,
+  userId: string,
+  book: { title: string; authors: string[]; year: number | null; pages: number | null },
+): Promise<string> {
+  const { data, error } = await supabase
+    .from("books")
+    .insert({
+      title: book.title,
+      authors: book.authors,
+      published_year: book.year,
+      page_count: book.pages,
+      source: "manual",
+      created_by: userId,
+    })
+    .select("id")
+    .single();
+  if (error) throw error;
+
+  const mine = await getMyShelf(supabase, userId);
+  const { error: shelfError } = await supabase.from("user_books").insert({
+    user_id: userId,
+    book_id: data.id,
+    status: "want",
+    position: positionFor(mine, "", "want", null),
+  });
+  if (shelfError) throw shelfError;
+  return data.id as string;
+}

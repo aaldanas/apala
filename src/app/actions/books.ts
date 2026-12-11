@@ -1,10 +1,12 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { getViewer } from "@/lib/auth/viewer";
 import { addExistingBook, saveReview, type ReviewInput } from "@/lib/books/book-data";
 import type { CatalogBook } from "@/lib/books/openlibrary";
-import { addToShelf, moveToShelf, removeFromShelf, reorderInShelf, type MoveExtras } from "@/lib/books/shelf-data";
+import { addManualToShelf, addToShelf, moveToShelf, removeFromShelf, reorderInShelf, type MoveExtras } from "@/lib/books/shelf-data";
+import { parseManualBook, type ManualErrors } from "@/lib/books/manual";
 import { isValidRating } from "@/lib/books/rating";
 import { SHELF_STATUSES, type ShelfStatus } from "@/lib/books/shelves";
 import { createClient } from "@/lib/supabase/server";
@@ -66,4 +68,21 @@ export async function addFromCatalog(bookId: string) {
   await addExistingBook(supabase, userId, bookId);
   revalidatePath(`/libro/${bookId}`);
   revalidatePath("/apala");
+}
+
+export type ManualState = { errors: ManualErrors } | { failed: true } | null;
+
+/** Añade a mano un libro que no aparece en el catálogo y abre su ficha (RF-06). */
+export async function addManualBook(_prev: ManualState, form: FormData): Promise<ManualState> {
+  const parsed = parseManualBook(form);
+  if ("errors" in parsed) return parsed;
+  let bookId: string;
+  try {
+    const { userId, supabase } = await member();
+    bookId = await addManualToShelf(supabase, userId, parsed.book);
+  } catch {
+    return { failed: true };
+  }
+  revalidatePath("/apala");
+  redirect(`/libro/${bookId}`);
 }

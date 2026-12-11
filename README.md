@@ -4,7 +4,7 @@
 
 Apala («estantería» en euskera) es una alternativa sencilla a Goodreads pensada para un grupo pequeño de amigos. Tú colocas tus libros en tu apala y ves lo que leen y opinan tus amigos. Funciona en castellano y en euskera.
 
-> Proyecto personal y de portfolio, en desarrollo. Estado actual: **fase 3, base técnica**.
+> Proyecto personal y de portfolio. Estado actual: **primera versión completa**, en pruebas con amigos.
 
 ## Qué hace (v1)
 
@@ -13,6 +13,9 @@ Apala («estantería» en euskera) es una alternativa sencilla a Goodreads pensa
 - **Páginas de tu edición:** al empezar un libro confirmas o corriges su número de páginas. Al dejarlo, apuntas la página o el porcentaje donde lo dejaste.
 - **Amigos:** se sigue a alguien sin solicitud. El feed muestra lo que empiezan, terminan, reseñan o dejan.
 - **Solo con invitación:** cada miembro crea un enlace de grupo, que se manda una vez al grupo de amigos. Vale para varias personas durante 30 días y se puede anular.
+- **Libros fuera del catálogo:** si un libro no aparece en Open Library, se añade a mano.
+- **Ajustes:** el idioma se guarda en tu perfil y decides si «Quiero leer» sale en el feed.
+- **Instalable:** se añade a la pantalla de inicio del móvil como una app (PWA).
 - **Bilingüe:** castellano y euskera desde el primer día.
 
 ## Stack

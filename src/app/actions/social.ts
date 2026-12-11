@@ -59,3 +59,14 @@ export async function uncomment(commentId: string): Promise<boolean> {
     return false;
   }
 }
+
+/** Ajuste: si «Quiero leer» aparece en el feed de los demás (RF-20). */
+export async function setShowWantInFeed(on: boolean): Promise<boolean> {
+  try {
+    const { me, supabase } = await member();
+    const { error } = await supabase.from("profiles").update({ show_want_in_feed: on }).eq("id", me);
+    return !error;
+  } catch {
+    return false;
+  }
+}

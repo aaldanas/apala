@@ -4,7 +4,7 @@ import { supabaseEnv } from "@/lib/supabase/env";
 export type Viewer =
   | { state: "anonymous" }
   | { state: "no-profile"; userId: string }
-  | { state: "member"; userId: string; displayName: string };
+  | { state: "member"; userId: string; displayName: string; locale: string; showWantInFeed: boolean };
 
 /** Quién está mirando: sin sesión, con sesión pero sin canjear invitación, o miembro. */
 export async function getViewer(): Promise<Viewer> {
@@ -18,11 +18,17 @@ export async function getViewer(): Promise<Viewer> {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("display_name")
+    .select("display_name, locale, show_want_in_feed")
     .eq("id", user.id)
     .maybeSingle();
 
   return profile
-    ? { state: "member", userId: user.id, displayName: profile.display_name }
+    ? {
+        state: "member",
+        userId: user.id,
+        displayName: profile.display_name,
+        locale: profile.locale,
+        showWantInFeed: profile.show_want_in_feed,
+      }
     : { state: "no-profile", userId: user.id };
 }

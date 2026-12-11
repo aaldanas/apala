@@ -87,7 +87,9 @@
     "search": "Buscar",
     "shelf": "Mis libros",
     "profile": "Perfil",
-    "feed": "Feed"
+    "feed": "Feed",
+    "notifications": "Avisos",
+    "unread": "{count, plural, one {(# aviso sin leer)} other {(# avisos sin leer)}}"
   },
   "Search": {
     "title": "Buscar",
@@ -210,5 +212,13 @@
     "numberError": "Tiene que ser un número.",
     "submit": "Añadir a mi apala",
     "failed": "No se ha podido guardar. Inténtalo de nuevo."
+  },
+  "Notifications": {
+    "title": "Avisos",
+    "empty": "Aún no tienes avisos. Aquí verás cuándo entra alguien en Apala y cuándo a tus amigos les gusta o comentan algo tuyo.",
+    "joined": "{name} se ha unido a Apala",
+    "liked": "A {name} le gusta lo que has hecho con «{title}»",
+    "commented": "{name} ha comentado lo que has hecho con «{title}»",
+    "new": "Nuevo"
   }
 }

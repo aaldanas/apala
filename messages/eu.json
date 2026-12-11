@@ -87,7 +87,9 @@
     "search": "Bilatu",
     "shelf": "Nire liburuak",
     "profile": "Profila",
-    "feed": "Jarduera"
+    "feed": "Jarduera",
+    "notifications": "Abisuak",
+    "unread": "{count, plural, one {(irakurri gabeko abisu #)} other {(irakurri gabeko # abisu)}}"
   },
   "Search": {
     "title": "Bilatu",
@@ -210,5 +212,13 @@
     "numberError": "Zenbaki bat izan behar du.",
     "submit": "Nire apalera gehitu",
     "failed": "Ezin izan da gorde. Saiatu berriro."
+  },
+  "Notifications": {
+    "title": "Abisuak",
+    "empty": "Oraindik ez duzu abisurik. Hemen ikusiko duzu norbait Apalan sartzen denean eta zure lagunei zure zerbait gustatzen zaienean edo iruzkina egiten dutenean.",
+    "joined": "{name} Apalan sartu da",
+    "liked": "{name}(r)i gustatu zaio «{title}» liburuarekin egin duzuna",
+    "commented": "{name}(e)k iruzkina egin du «{title}» liburuarekin egin duzunari buruz",
+    "new": "Berria"
   }
 }

@@ -1,9 +1,13 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { loginReturnRedirect } from "@/lib/auth/redirect";
 import { supabaseEnv } from "@/lib/supabase/env";
 
-/** Refresca la sesión de Supabase en cada petición para que no caduque. */
+/** Completa la vuelta del login si llega a otra página y refresca la sesión de Supabase en cada petición. */
 export async function proxy(request: NextRequest) {
+  const loginReturn = loginReturnRedirect(request.nextUrl);
+  if (loginReturn) return NextResponse.redirect(loginReturn);
+
   let response = NextResponse.next({ request });
   const env = supabaseEnv();
   if (!env) return response;

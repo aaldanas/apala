@@ -38,7 +38,9 @@
     "sent": "Esteka bat bidali dizugu {email} helbidera. Ireki gailu honetan sartzeko.",
     "error": "Ezin izan dizugu esteka bidali. Saiatu berriro.",
     "logout": "Saioa itxi",
-    "inviteOnly": "Apala gonbidapenarekin bakarrik erabil daiteke. Gonbidatu bazaituzte, ireki bidali dizuten esteka."
+    "inviteOnly": "Apala gonbidapenarekin bakarrik erabil daiteke. Gonbidatu bazaituzte, ireki bidali dizuten esteka.",
+    "wait": "Esteka bat bidali dizugu duela gutxi. Itxaron minutu bat eta saiatu berriro.",
+    "linkError": "Esteka iraungita dago edo erabilita dago. Eskatu berri bat hemen behean."
   },
   "Invite": {
     "invitedBy": "{name}(e)k gonbidatu zaitu",

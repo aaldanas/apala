@@ -36,6 +36,14 @@ describe("LoginForm", () => {
     expect(await screen.findByRole("alert")).toBeInTheDocument();
   });
 
+  it("si se piden dos enlaces seguidos, pide esperar un minuto", async () => {
+    auth.signInWithOtp.mockResolvedValue({ error: { status: 429, code: "over_email_send_rate_limit" } });
+    renderWithIntl(<LoginForm />);
+    await userEvent.type(screen.getByLabelText("Tu email"), "ane@correo.com");
+    await userEvent.click(screen.getByRole("button", { name: "Enviarme el enlace" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Espera un minuto");
+  });
+
   it("entra con Google", async () => {
     renderWithIntl(<LoginForm />, "eu");
     await userEvent.click(screen.getByRole("button", { name: "Jarraitu Googlerekin" }));

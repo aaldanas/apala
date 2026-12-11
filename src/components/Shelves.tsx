@@ -21,11 +21,8 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import type { MoveExtras, ShelfItem } from "@/lib/books/shelf-data";
-import { moveBook, shelfOf, type ShelfStatus } from "@/lib/books/shelves";
+import { moveBook, SHELF_ORDER, shelfOf, type ShelfStatus } from "@/lib/books/shelves";
 import { spineStyle } from "@/lib/books/spine";
-
-/** Orden de las baldas en pantalla (como en las maquetas). */
-export const SHELF_ORDER: ShelfStatus[] = ["reading", "want", "read", "left"];
 
 type Props = {
   items: ShelfItem[];

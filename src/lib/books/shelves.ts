@@ -2,6 +2,9 @@
 export const SHELF_STATUSES = ["reading", "want", "read", "left"] as const;
 export type ShelfStatus = (typeof SHELF_STATUSES)[number];
 
+/** Orden de las baldas en pantalla (como en las maquetas). */
+export const SHELF_ORDER: ShelfStatus[] = ["reading", "want", "read", "left"];
+
 export type ShelfBook = {
   id: string;
   status: ShelfStatus;

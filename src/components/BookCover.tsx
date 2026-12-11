@@ -12,7 +12,7 @@ export function BookCover({ seed, title, authors, coverUrl, size }: Props) {
   }
   const spine = spineStyle(seed);
   return (
-    <div aria-hidden="true" className={`${box} ${shape} flex flex-col justify-between`} style={{ background: spine.background, color: spine.ink }}>
+    <div aria-hidden="true" className={`${box} ${shape} flex flex-col justify-between overflow-hidden break-words hyphens-auto`} style={{ background: spine.background, color: spine.ink }}>
       <span className={`font-display font-semibold leading-tight ${size === "lg" ? "text-xl" : "text-[11px]"}`}>{title}</span>
       {size === "lg" && <span className="text-[10px] leading-tight">{authors.join(", ")}</span>}
     </div>

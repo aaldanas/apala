@@ -22,11 +22,13 @@ export function BottomNav({ unread = 0 }: { unread?: number }) {
       <ul className="mx-auto grid max-w-md grid-cols-5">
         {ITEMS.map((item) => {
           const current = pathname.startsWith(item.href);
+          const badge = item.key === "notifications" && unread > 0;
           return (
             <li key={item.href}>
               <Link
                 href={item.href}
                 aria-current={current ? "page" : undefined}
+                aria-label={badge ? `${t(item.key)} ${t("unread", { count: unread })}` : undefined}
                 className={`flex min-h-11 flex-col items-center gap-1 py-1.5 text-[11px] ${
                   current ? "font-semibold text-ink" : "font-medium text-ink-soft"
                 }`}
@@ -35,14 +37,13 @@ export function BottomNav({ unread = 0 }: { unread?: number }) {
                   <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
                     {item.icon}
                   </svg>
-                  {item.key === "notifications" && unread > 0 && (
+                  {badge && (
                     <span aria-hidden="true" className="absolute -top-1.5 -right-2.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-brick px-1 text-[10.5px] font-semibold leading-none text-paper-light">
                       {unread > 9 ? "9+" : unread}
                     </span>
                   )}
                 </span>
                 {t(item.key)}
-                {item.key === "notifications" && unread > 0 && <span className="sr-only"> {t("unread", { count: unread })}</span>}
               </Link>
             </li>
           );

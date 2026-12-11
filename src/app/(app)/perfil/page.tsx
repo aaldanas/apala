@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { createInvite, signOut } from "@/app/actions/auth";
+import { createInvite, getActiveInvite, revokeInvite, signOut } from "@/app/actions/auth";
 import { InviteCard } from "@/components/InviteCard";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { getViewer } from "@/lib/auth/viewer";
@@ -8,6 +8,7 @@ export default async function ProfilePage() {
   const viewer = await getViewer();
   if (viewer.state !== "member") return null;
   const t = await getTranslations();
+  const invite = await getActiveInvite(viewer.userId);
 
   return (
     <main className="flex flex-1 flex-col gap-5 px-5 pt-5 pb-6">
@@ -21,7 +22,7 @@ export default async function ProfilePage() {
         </div>
         <h1 className="font-display text-2xl font-semibold">{viewer.displayName}</h1>
       </div>
-      <InviteCard createInvite={createInvite} />
+      <InviteCard initial={invite} createInvite={createInvite} revokeInvite={revokeInvite} />
       <form action={signOut}>
         <button type="submit" className="min-h-11 text-sm font-medium text-brick">
           {t("Auth.logout")}

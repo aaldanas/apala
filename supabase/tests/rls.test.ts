@@ -24,6 +24,9 @@ const SUPABASE_STUB = `
 const ANE = "00000000-0000-0000-0000-00000000000a";
 const JON = "00000000-0000-0000-0000-00000000000b";
 const OUTSIDER = "00000000-0000-0000-0000-00000000000c";
+const MAITE = "00000000-0000-0000-0000-00000000000d";
+const IKER = "00000000-0000-0000-0000-00000000000e";
+const LEIRE = "00000000-0000-0000-0000-00000000000f";
 
 let db: PGlite;
 
@@ -51,7 +54,7 @@ beforeAll(async () => {
   }
   // Ane es la primera miembro (se crea a mano, como en el README). Jon y un desconocido tienen cuenta pero no perfil.
   await db.exec(`
-    insert into auth.users values ('${ANE}'), ('${JON}'), ('${OUTSIDER}');
+    insert into auth.users values ('${ANE}'), ('${JON}'), ('${OUTSIDER}'), ('${MAITE}'), ('${IKER}'), ('${LEIRE}');
     insert into public.profiles (id, display_name) values ('${ANE}', 'Ane');
   `);
 });
@@ -63,8 +66,12 @@ afterAll(async () => {
 describe("invitaciones", () => {
   let code: string;
 
-  it("un miembro crea una invitación", async () => {
-    const rows = await as<{ code: string }>(ANE, `insert into public.invites (created_by) values ($1) returning code`, [ANE]);
+  it("un miembro crea una invitación (de un solo uso en esta prueba)", async () => {
+    const rows = await as<{ code: string }>(
+      ANE,
+      `insert into public.invites (created_by, max_uses) values ($1, 1) returning code`,
+      [ANE],
+    );
     code = rows[0].code;
     expect(code).toBeTruthy();
   });
@@ -87,11 +94,11 @@ describe("invitaciones", () => {
     expect(await as(JON, `select * from public.follows`)).toHaveLength(2);
   });
 
-  it("una invitación usada no vale dos veces", async () => {
+  it("una invitación con el máximo de usos agotado no vale", async () => {
     await expect(as(OUTSIDER, `select public.redeem_invite($1, 'Intruso')`, [code])).rejects.toThrow(/invalid_invite/);
   });
 
-  it("una invitación usada ya no muestra quién invita", async () => {
+  it("una invitación agotada ya no muestra quién invita", async () => {
     expect(await asAnon(`select * from public.invite_info($1)`, [code])).toEqual([]);
   });
 
@@ -99,6 +106,51 @@ describe("invitaciones", () => {
     await expect(
       as(OUTSIDER, `select public.redeem_invite('11111111-1111-1111-1111-111111111111', 'Intruso')`),
     ).rejects.toThrow(/invalid_invite/);
+  });
+});
+
+describe("enlace de grupo", () => {
+  let group: string;
+
+  it("por defecto sirve para varias personas y caduca a los 30 días", async () => {
+    const [row] = await as<{ code: string; max_uses: number | null; days: number }>(
+      JON,
+      `insert into public.invites (created_by) values ($1)
+       returning code, max_uses, round(extract(epoch from expires_at - now()) / 86400)::int as days`,
+      [JON],
+    );
+    group = row.code;
+    expect(row.max_uses).toBeNull();
+    expect(row.days).toBe(30);
+  });
+
+  it("varias personas entran con el mismo enlace y cuenta los usos", async () => {
+    await as(MAITE, `select public.redeem_invite($1, 'Maite')`, [group]);
+    await as(IKER, `select public.redeem_invite($1, 'Iker')`, [group]);
+    const [inv] = await as<{ uses: number }>(JON, `select uses from public.invites where code = $1`, [group]);
+    expect(inv.uses).toBe(2);
+    expect(await as(MAITE, `select followed_id from public.follows where follower_id = $1`, [MAITE])).toEqual([
+      { followed_id: JON },
+    ]);
+  });
+
+  it("nadie puede anular el enlace de otro", async () => {
+    expect(await as(ANE, `update public.invites set revoked_at = now() where code = $1 returning code`, [group])).toHaveLength(0);
+  });
+
+  it("anulado, deja de valer y de mostrar quién invita", async () => {
+    await as(JON, `update public.invites set revoked_at = now() where code = $1`, [group]);
+    expect(await asAnon(`select * from public.invite_info($1)`, [group])).toEqual([]);
+    await expect(as(LEIRE, `select public.redeem_invite($1, 'Leire')`, [group])).rejects.toThrow(/invalid_invite/);
+  });
+
+  it("caducado, deja de valer", async () => {
+    const [row] = await as<{ code: string }>(
+      JON,
+      `insert into public.invites (created_by, expires_at) values ($1, now() - interval '1 minute') returning code`,
+      [JON],
+    );
+    await expect(as(LEIRE, `select public.redeem_invite($1, 'Leire')`, [row.code])).rejects.toThrow(/invalid_invite/);
   });
 });
 

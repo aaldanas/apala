@@ -53,11 +53,17 @@
     "join": "Entrar en Apala",
     "noInvite": "Para entrar necesitas una invitación. Pide a un amigo que te mande su enlace.",
     "redeemError": "La invitación no es válida o ya se ha usado.",
-    "create": "Invitar a un amigo",
-    "createHint": "El enlace sirve para una persona y caduca en 7 días.",
+    "create": "Invita a tus amigos",
+    "createHint": "Crea un enlace y mándalo a tu grupo: vale para varias personas durante 30 días. Si se filtra, anúlalo.",
     "copy": "Copiar enlace",
     "copied": "Enlace copiado",
-    "createError": "No se ha podido crear la invitación. Inténtalo de nuevo."
+    "createError": "No se ha podido crear la invitación. Inténtalo de nuevo.",
+    "createLink": "Crear enlace de invitación",
+    "used": "{count, plural, =0 {Nadie lo ha usado todavía} one {Lo ha usado # persona} other {Lo han usado # personas}}",
+    "expires": "caduca el {date}",
+    "share": "Compartir",
+    "shareText": "Únete a mi apala para compartir lo que leemos.",
+    "revoke": "Anular enlace"
   },
   "Privacy": {
     "title": "Política de privacidad",

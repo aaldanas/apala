@@ -23,6 +23,7 @@ describe("toNotificationItems", () => {
         read: false,
         actorId: "jon",
         actorName: "Jon",
+        actorAvatarUrl: null,
         bookId: "b1",
         title: "Obabakoak",
         comment: null,
@@ -48,6 +49,6 @@ describe("toNotificationItems", () => {
 
 describe("NOTIFICATIONS_SELECT", () => {
   it("pide el nombre de quien provoca el aviso, no de quien lo recibe", () => {
-    expect(NOTIFICATIONS_SELECT).toContain("profiles!notifications_actor_id_fkey(display_name)");
+    expect(NOTIFICATIONS_SELECT).toContain("profiles!notifications_actor_id_fkey(display_name, avatar_url)");
   });
 });

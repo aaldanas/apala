@@ -6,6 +6,7 @@ import { useState, useTransition } from "react";
 import type { NewComment } from "@/app/actions/social";
 import { formatRating } from "@/lib/books/rating";
 import type { FeedComment, FeedItem } from "@/lib/social/data";
+import { Avatar } from "./Avatar";
 import { BookCover } from "./BookCover";
 import { SpoilerText } from "./SpoilerText";
 
@@ -65,9 +66,7 @@ export function FeedCard({ item, me, react, comment, uncomment }: Props) {
   return (
     <article className="flex flex-col gap-3 rounded-2xl border border-sand bg-paper-light p-3.5">
       <div className="flex items-center gap-2.5">
-        <div aria-hidden="true" className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-moss text-sm font-semibold text-paper-light">
-          {item.name.slice(0, 1).toUpperCase()}
-        </div>
+        <Avatar name={item.name} url={item.avatarUrl} />
         <p className="flex-1 text-sm leading-snug">
           <Link href={`/persona/${item.userId}`} className="font-semibold">
             {item.name}

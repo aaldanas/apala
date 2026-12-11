@@ -11,6 +11,7 @@ const item: FeedItem = {
   createdAt: new Date(Date.now() - 2 * 3600_000).toISOString(),
   userId: "ane",
   name: "Ane",
+  avatarUrl: null,
   bookId: "b1",
   title: "Obabakoak",
   authors: ["Bernardo Atxaga"],

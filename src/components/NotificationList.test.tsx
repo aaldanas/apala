@@ -7,7 +7,7 @@ import { NotificationList } from "./NotificationList";
 const refresh = vi.fn();
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }) }));
 
-const base = { createdAt: new Date().toISOString(), actorId: "jon", actorName: "Jon", comment: null };
+const base = { createdAt: new Date().toISOString(), actorId: "jon", actorName: "Jon", actorAvatarUrl: null, comment: null };
 const items: NotificationItem[] = [
   { ...base, id: "1", kind: "commented", read: false, bookId: "b1", title: "Obabakoak", comment: "¡Me lo apunto!" },
   { ...base, id: "2", kind: "liked", read: true, bookId: "b1", title: "Obabakoak" },

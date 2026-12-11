@@ -129,3 +129,9 @@ export async function reorderInShelf(
   const { error } = await supabase.from("user_books").update({ position }).eq("id", userBookId).eq("user_id", userId);
   if (error) throw error;
 }
+
+/** Quita un libro de la apala (con su nota, reseña y actividad). El libro sigue en el catálogo compartido. */
+export async function removeFromShelf(supabase: SupabaseClient, userId: string, userBookId: string) {
+  const { error } = await supabase.from("user_books").delete().eq("id", userBookId).eq("user_id", userId);
+  if (error) throw error;
+}

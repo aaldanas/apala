@@ -14,8 +14,9 @@ const items: ShelfItem[] = [
 function setup() {
   const move = vi.fn().mockResolvedValue(undefined);
   const reorder = vi.fn().mockResolvedValue(undefined);
-  renderWithIntl(<Shelves items={items} move={move} reorder={reorder} />);
-  return { move, reorder, user: userEvent.setup() };
+  const remove = vi.fn().mockResolvedValue(undefined);
+  renderWithIntl(<Shelves items={items} move={move} reorder={reorder} remove={remove} />);
+  return { move, reorder, remove, user: userEvent.setup() };
 }
 
 const shelf = (name: string) => screen.getByRole("region", { name });
@@ -85,5 +86,25 @@ describe("Shelves", () => {
     await user.click(within(dialog).getByRole("button", { name: "Leído" }));
     expect(move).toHaveBeenCalledWith("obaba", "read", {});
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("quita un libro de la apala tras confirmarlo", async () => {
+    const { user, remove } = setup();
+    const dialog = await openMenu(user, "Patria");
+    await user.click(within(dialog).getByRole("button", { name: "Quitar de mi apala" }));
+    expect(within(dialog).getByText("¿Quitar «Patria» de tu apala?")).toBeInTheDocument();
+    await user.click(within(dialog).getByRole("button", { name: "Quitar" }));
+
+    expect(remove).toHaveBeenCalledWith("patria");
+    expect(within(shelf("Quiero leer")).getByText("1 libro")).toBeInTheDocument();
+  });
+
+  it("cancelar no quita nada", async () => {
+    const { user, remove } = setup();
+    const dialog = await openMenu(user, "Patria");
+    await user.click(within(dialog).getByRole("button", { name: "Quitar de mi apala" }));
+    await user.click(within(dialog).getByRole("button", { name: "Cancelar" }));
+    expect(remove).not.toHaveBeenCalled();
+    expect(within(shelf("Quiero leer")).getByText("2 libros")).toBeInTheDocument();
   });
 });

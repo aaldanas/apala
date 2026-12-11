@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { moveBookTo, reorderBook } from "@/app/actions/books";
+import { moveBookTo, removeBook, reorderBook } from "@/app/actions/books";
 import { Shelves } from "@/components/Shelves";
 import { getViewer } from "@/lib/auth/viewer";
 import { getMyShelf } from "@/lib/books/shelf-data";
@@ -26,7 +26,7 @@ export default async function ShelfPage() {
           </Link>
         </div>
       ) : (
-        <Shelves items={items} move={moveBookTo} reorder={reorderBook} />
+        <Shelves items={items} move={moveBookTo} reorder={reorderBook} remove={removeBook} />
       )}
     </main>
   );

@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { getViewer } from "@/lib/auth/viewer";
 import type { CatalogBook } from "@/lib/books/openlibrary";
-import { addToShelf, moveToShelf, reorderInShelf, type MoveExtras } from "@/lib/books/shelf-data";
+import { addToShelf, moveToShelf, removeFromShelf, reorderInShelf, type MoveExtras } from "@/lib/books/shelf-data";
 import { SHELF_STATUSES, type ShelfStatus } from "@/lib/books/shelves";
 import { createClient } from "@/lib/supabase/server";
 
@@ -38,5 +38,11 @@ export async function moveBookTo(userBookId: string, status: ShelfStatus, extras
 export async function reorderBook(userBookId: string, beforeId: string | null) {
   const { userId, supabase } = await member();
   await reorderInShelf(supabase, userId, userBookId, beforeId);
+  revalidatePath("/apala");
+}
+
+export async function removeBook(userBookId: string) {
+  const { userId, supabase } = await member();
+  await removeFromShelf(supabase, userId, userBookId);
   revalidatePath("/apala");
 }

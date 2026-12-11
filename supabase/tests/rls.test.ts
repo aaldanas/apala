@@ -292,3 +292,81 @@ describe("funciones internas", () => {
     expect(rows).toEqual([{ kind: "started" }]);
   });
 });
+
+describe("avisos", () => {
+  const myNotifications = (userId: string) =>
+    as<{ kind: string; actor_id: string; activity_id: string | null; comment_id: string | null }>(
+      userId,
+      `select kind, actor_id, activity_id, comment_id from public.notifications order by created_at, actor_id`,
+    );
+
+  const aneActivity = async () => {
+    const [activity] = await as<{ id: string }>(ANE, `select id from public.activities where user_id = $1 limit 1`, [ANE]);
+    return activity.id;
+  };
+
+  it("cuando alguien entra en Apala, los que ya estaban se enteran", async () => {
+    const joined = (await myNotifications(ANE)).filter((n) => n.kind === "joined").map((n) => n.actor_id);
+    expect(joined).toEqual(expect.arrayContaining([JON, MAITE, IKER]));
+    expect(joined).not.toContain(ANE);
+    expect(joined).not.toContain(LEIRE);
+  });
+
+  it("nadie ve los avisos de otra persona", async () => {
+    expect(await as(JON, `select * from public.notifications where user_id = $1`, [ANE])).toHaveLength(0);
+    expect(await asAnon(`select * from public.notifications`)).toHaveLength(0);
+  });
+
+  it("un me gusta avisa al dueño, y si se quita el aviso desaparece", async () => {
+    const activity = await aneActivity();
+    await as(JON, `insert into public.reactions (activity_id, user_id) values ($1, $2)`, [activity, JON]);
+    const likes = (await myNotifications(ANE)).filter((n) => n.kind === "liked");
+    expect(likes).toEqual([{ kind: "liked", actor_id: JON, activity_id: activity, comment_id: null }]);
+
+    await as(JON, `delete from public.reactions where activity_id = $1 and user_id = $2`, [activity, JON]);
+    expect((await myNotifications(ANE)).filter((n) => n.kind === "liked")).toHaveLength(0);
+  });
+
+  it("darte me gusta a ti mismo no genera aviso", async () => {
+    const activity = await aneActivity();
+    await as(ANE, `insert into public.reactions (activity_id, user_id) values ($1, $2)`, [activity, ANE]);
+    expect((await myNotifications(ANE)).filter((n) => n.kind === "liked")).toHaveLength(0);
+    await as(ANE, `delete from public.reactions where activity_id = $1 and user_id = $2`, [activity, ANE]);
+  });
+
+  it("un comentario avisa al dueño con el comentario enlazado", async () => {
+    const activity = await aneActivity();
+    const [comment] = await as<{ id: string }>(
+      JON,
+      `insert into public.comments (activity_id, user_id, body) values ($1, $2, 'Qué buena pinta') returning id`,
+      [activity, JON],
+    );
+    const comments = (await myNotifications(ANE)).filter((n) => n.kind === "commented");
+    expect(comments).toEqual([{ kind: "commented", actor_id: JON, activity_id: activity, comment_id: comment.id }]);
+  });
+
+  it("cada uno marca como leídos solo los suyos", async () => {
+    const marked = await as(ANE, `update public.notifications set read_at = now() where read_at is null returning id`);
+    expect(marked.length).toBeGreaterThan(0);
+    expect(await as(JON, `update public.notifications set read_at = now() where user_id = $1 returning id`, [ANE])).toHaveLength(0);
+  });
+
+  it("nadie puede crear, cambiar ni borrar avisos a mano", async () => {
+    await expect(
+      as(JON, `insert into public.notifications (user_id, actor_id, kind) values ($1, $2, 'joined')`, [JON, ANE]),
+    ).rejects.toThrow(/permission denied/);
+    await expect(as(ANE, `update public.notifications set kind = 'joined'`)).rejects.toThrow(/permission denied/);
+    await expect(as(ANE, `delete from public.notifications`)).rejects.toThrow(/permission denied/);
+  });
+
+  it("nadie puede llamar a las funciones que escriben los avisos", async () => {
+    for (const fn of ["public.notify_joined()", "public.notify_reaction()", "public.notify_comment()"]) {
+      for (const role of ["anon", "authenticated"]) {
+        const [row] = (
+          await db.query<{ ok: boolean }>(`select has_function_privilege($1, $2, 'execute') as ok`, [role, fn])
+        ).rows;
+        expect(row.ok).toBe(false);
+      }
+    }
+  });
+});

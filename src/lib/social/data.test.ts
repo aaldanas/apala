@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { toFeedItems, type ActivityRow } from "./data";
+import { FEED_SELECT, toFeedItems, type ActivityRow } from "./data";
 
 const row = (over: Partial<ActivityRow>): ActivityRow => ({
   id: "a1",
@@ -47,5 +47,14 @@ describe("toFeedItems", () => {
 
   it("sabe si no te gusta todavía", () => {
     expect(toFeedItems([row({ reactions: [] })], "me")[0]).toMatchObject({ likes: 0, liked: false });
+  });
+});
+
+describe("FEED_SELECT", () => {
+  it("pide el autor por su clave ajena, porque reactions crea un segundo camino a profiles", () => {
+    expect(FEED_SELECT).toContain("profiles!activities_user_id_fkey(display_name)");
+    // El único otro profiles(...) es el de los comentarios, que solo tienen un camino.
+    expect(FEED_SELECT.match(/profiles\(/g)).toHaveLength(1);
+    expect(FEED_SELECT).toContain("comments(id, user_id, body, created_at, profiles(display_name))");
   });
 });

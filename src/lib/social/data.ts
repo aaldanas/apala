@@ -161,6 +161,14 @@ export function toFeedItems(rows: ActivityRow[], me: string): FeedItem[] {
     });
 }
 
+/**
+ * Columnas del feed. `reactions` une activities y profiles (su clave es activity_id + user_id),
+ * así que PostgREST ve dos caminos de activities a profiles y rechaza `profiles(...)` sin más
+ * (PGRST201). Por eso el autor se pide por su clave ajena: activities_user_id_fkey.
+ */
+export const FEED_SELECT =
+  "id, kind, created_at, user_id, profiles!activities_user_id_fkey(display_name), user_books(book_id, rating, review, review_has_spoilers, books(title, authors, cover_url)), reactions(user_id), comments(id, user_id, body, created_at, profiles(display_name))";
+
 /** Actividad reciente de la gente a la que sigues (RF-17). */
 export async function getFeed(supabase: SupabaseClient, me: string): Promise<FeedItem[]> {
   const { data: follows } = await supabase.from("follows").select("followed_id").eq("follower_id", me);
@@ -169,9 +177,7 @@ export async function getFeed(supabase: SupabaseClient, me: string): Promise<Fee
 
   const { data, error } = await supabase
     .from("activities")
-    .select(
-      "id, kind, created_at, user_id, profiles(display_name), user_books(book_id, rating, review, review_has_spoilers, books(title, authors, cover_url)), reactions(user_id), comments(id, user_id, body, created_at, profiles(display_name))",
-    )
+    .select(FEED_SELECT)
     .in("user_id", ids)
     .order("created_at", { ascending: false })
     .limit(50);

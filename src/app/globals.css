@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+/* Fuentes autoalojadas (@fontsource-variable): no dependen de Google Fonts.
+   Paleta de Apala: madera y papel. Mismos valores que las maquetas de Claude Design. */
+@theme {
+  --color-paper: #f4ede1;
+  --color-paper-light: #faf5ec;
+  --color-paper-shelf: #eadfcb;
+  --color-sand: #e6dac6;
+  --color-line: #e0d3be;
+  --color-ink: #3b2414;
+  --color-ink-soft: #6e5844;
+  --color-wood: #6b4a2e;
+  --color-wood-light: #8b5a34;
+  --color-star: #b9832a;
+  --color-moss: #2f5d50;
+  --color-brick: #a23b2a;
+
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-serif: "Lora Variable", Georgia, serif;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-moss);
+  outline-offset: 2px;
+}

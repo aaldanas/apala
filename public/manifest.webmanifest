@@ -1,0 +1,10 @@
+{
+  "name": "Apala",
+  "short_name": "Apala",
+  "description": "Tu librería digital, para compartir con tus amigos.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4ede1",
+  "theme_color": "#f4ede1",
+  "icons": [{ "src": "/favicon.ico", "sizes": "any", "type": "image/x-icon" }]
+}

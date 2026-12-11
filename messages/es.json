@@ -1,0 +1,27 @@
+{
+  "App": {
+    "name": "apala",
+    "tagline": "Tu librería digital, para compartir con tus amigos."
+  },
+  "Language": {
+    "label": "Idioma",
+    "es": "Castellano",
+    "eu": "Euskara"
+  },
+  "Shelves": {
+    "title": "Mis libros",
+    "inYourShelf": "En tu apala",
+    "want": "Quiero leer",
+    "reading": "Leyendo",
+    "read": "Leído",
+    "left": "Dejados",
+    "count": "{count, plural, =0 {Ningún libro} one {# libro} other {# libros}}"
+  },
+  "Rating": {
+    "label": "Valoración",
+    "value": "{value} de 5 estrellas"
+  },
+  "Home": {
+    "underConstruction": "Estamos montando la apala. Muy pronto podrás entrar con tu invitación."
+  }
+}

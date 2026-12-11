@@ -1,0 +1,166 @@
+// Pruebas de las políticas de seguridad (RNF-06, RNF-07) sin Docker:
+// se ejecuta la migración real en PGlite (Postgres en WebAssembly) sobre un
+// esquema `auth` mínimo que imita el de Supabase.
+import { PGlite } from "@electric-sql/pglite";
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+
+const MIGRATIONS = join(__dirname, "..", "migrations");
+
+const SUPABASE_STUB = `
+  create role anon nologin;
+  create role authenticated nologin;
+  create schema auth;
+  create table auth.users (id uuid primary key);
+  create function auth.uid() returns uuid language sql stable as $$
+    select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid
+  $$;
+  grant usage on schema public, auth to anon, authenticated;
+  grant execute on function auth.uid() to anon, authenticated;
+  alter default privileges in schema public grant all on tables to anon, authenticated;
+`;
+
+const ANE = "00000000-0000-0000-0000-00000000000a";
+const JON = "00000000-0000-0000-0000-00000000000b";
+const OUTSIDER = "00000000-0000-0000-0000-00000000000c";
+
+let db: PGlite;
+
+/** Ejecuta `sql` como el usuario `userId` (rol authenticated), dentro de una transacción. */
+async function as<T = Record<string, unknown>>(userId: string, sql: string, params: unknown[] = []) {
+  return db.transaction(async (tx) => {
+    await tx.exec(`set local role authenticated; select set_config('request.jwt.claim.sub', '${userId}', true);`);
+    return (await tx.query<T>(sql, params)).rows;
+  });
+}
+
+beforeAll(async () => {
+  db = new PGlite();
+  await db.exec(SUPABASE_STUB);
+  for (const file of readdirSync(MIGRATIONS).sort()) {
+    await db.exec(readFileSync(join(MIGRATIONS, file), "utf8"));
+  }
+  // Ane es la primera miembro (se crea a mano, como en el README). Jon y un desconocido tienen cuenta pero no perfil.
+  await db.exec(`
+    insert into auth.users values ('${ANE}'), ('${JON}'), ('${OUTSIDER}');
+    insert into public.profiles (id, display_name) values ('${ANE}', 'Ane');
+  `);
+});
+
+afterAll(async () => {
+  await db.close();
+});
+
+describe("invitaciones", () => {
+  let code: string;
+
+  it("un miembro crea una invitación", async () => {
+    const rows = await as<{ code: string }>(ANE, `insert into public.invites (created_by) values ($1) returning code`, [ANE]);
+    code = rows[0].code;
+    expect(code).toBeTruthy();
+  });
+
+  it("alguien sin perfil no ve nada", async () => {
+    expect(await as(JON, `select * from public.profiles`)).toHaveLength(0);
+  });
+
+  it("al canjearla se crea el perfil y ambos se siguen", async () => {
+    await as(JON, `select public.redeem_invite($1, 'Jon')`, [code]);
+    expect(await as(JON, `select display_name from public.profiles order by display_name`)).toEqual([
+      { display_name: "Ane" },
+      { display_name: "Jon" },
+    ]);
+    expect(await as(JON, `select * from public.follows`)).toHaveLength(2);
+  });
+
+  it("una invitación usada no vale dos veces", async () => {
+    await expect(as(OUTSIDER, `select public.redeem_invite($1, 'Intruso')`, [code])).rejects.toThrow(/invalid_invite/);
+  });
+
+  it("un código inventado no vale", async () => {
+    await expect(
+      as(OUTSIDER, `select public.redeem_invite('11111111-1111-1111-1111-111111111111', 'Intruso')`),
+    ).rejects.toThrow(/invalid_invite/);
+  });
+});
+
+describe("apalas", () => {
+  let bookId: string;
+
+  it("un miembro añade un libro y lo pone en su apala", async () => {
+    const [book] = await as<{ id: string }>(
+      ANE,
+      `insert into public.books (title, authors, page_count, source, created_by)
+       values ('Obabakoak', '{Bernardo Atxaga}', 360, 'manual', $1) returning id`,
+      [ANE],
+    );
+    bookId = book.id;
+    await as(ANE, `insert into public.user_books (user_id, book_id, status, edition_pages) values ($1, $2, 'reading', 412)`, [
+      ANE,
+      bookId,
+    ]);
+    expect(await as(JON, `select status, edition_pages from public.user_books`)).toEqual([
+      { status: "reading", edition_pages: 412 },
+    ]);
+  });
+
+  it("nadie puede escribir en la apala de otro", async () => {
+    await expect(
+      as(JON, `insert into public.user_books (user_id, book_id, status) values ($1, $2, 'read')`, [ANE, bookId]),
+    ).rejects.toThrow(/row-level security/);
+    const updated = await as(JON, `update public.user_books set status = 'left' where user_id = $1 returning id`, [ANE]);
+    expect(updated).toHaveLength(0);
+  });
+
+  it("las valoraciones solo admiten medias estrellas entre 0,5 y 5", async () => {
+    await expect(as(ANE, `update public.user_books set rating = 4.3 where user_id = $1`, [ANE])).rejects.toThrow(/check/);
+    await expect(as(ANE, `update public.user_books set rating = 0 where user_id = $1`, [ANE])).rejects.toThrow(/check/);
+    const [row] = await as<{ rating: string }>(ANE, `update public.user_books set rating = 4.5 where user_id = $1 returning rating`, [ANE]);
+    expect(row.rating).toBe("4.5");
+  });
+
+  it("al dejar un libro se guarda la página o el porcentaje, pero no ambos", async () => {
+    await expect(
+      as(ANE, `update public.user_books set status = 'left', left_at_page = 80, left_at_percent = 20 where user_id = $1`, [ANE]),
+    ).rejects.toThrow(/check/);
+    await as(ANE, `update public.user_books set status = 'left', left_at_page = 80 where user_id = $1`, [ANE]);
+  });
+});
+
+describe("feed", () => {
+  it("cada cambio de estado genera una actividad visible para los amigos", async () => {
+    const kinds = await as<{ kind: string }>(JON, `select kind from public.activities order by created_at, kind`);
+    expect(kinds.map((k) => k.kind)).toEqual(["started", "left"]);
+  });
+
+  it("«Quiero leer» no sale en el feed de otros salvo que el dueño lo permita", async () => {
+    const [book] = await as<{ id: string }>(
+      ANE,
+      `insert into public.books (title, source, created_by) values ('Rayuela', 'manual', $1) returning id`,
+      [ANE],
+    );
+    await as(ANE, `insert into public.user_books (user_id, book_id, status) values ($1, $2, 'want')`, [ANE, book.id]);
+
+    const hidden = await as(JON, `select * from public.activities where kind = 'wants'`);
+    expect(hidden).toHaveLength(0);
+    expect(await as(ANE, `select * from public.activities where kind = 'wants'`)).toHaveLength(1);
+
+    await as(ANE, `update public.profiles set show_want_in_feed = true where id = $1`, [ANE]);
+    expect(await as(JON, `select * from public.activities where kind = 'wants'`)).toHaveLength(1);
+  });
+
+  it("nadie puede inventarse actividad ajena", async () => {
+    await expect(
+      as(JON, `insert into public.activities (user_id, user_book_id, kind) select $1, id, 'finished' from public.user_books limit 1`, [ANE]),
+    ).rejects.toThrow(/row-level security/);
+  });
+
+  it("solo puedes borrar tus propios comentarios", async () => {
+    const [activity] = await as<{ id: string }>(ANE, `select id from public.activities limit 1`);
+    await as(JON, `insert into public.comments (activity_id, user_id, body) values ($1, $2, 'Me lo apunto')`, [activity.id, JON]);
+    const deleted = await as(ANE, `delete from public.comments returning id`);
+    expect(deleted).toHaveLength(0);
+    expect(await as(JON, `delete from public.comments returning id`)).toHaveLength(1);
+  });
+});

@@ -1,30 +1,45 @@
-import { useTranslations } from "next-intl";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
+import { createInvite, signOut } from "@/app/actions/auth";
+import { InviteCard } from "@/components/InviteCard";
+import { Screen } from "@/components/Screen";
+import { ShelfIllustration } from "@/components/Shelf";
+import { getViewer } from "@/lib/auth/viewer";
 
-export default function Home() {
-  const t = useTranslations();
+export default async function Home() {
+  const viewer = await getViewer();
+  if (viewer.state === "no-profile") redirect("/bienvenida");
+  const t = await getTranslations();
+
+  if (viewer.state === "anonymous") {
+    return (
+      <Screen>
+        <ShelfIllustration />
+        <div className="flex flex-col items-center gap-4 text-center">
+          <h1 className="font-display text-6xl font-medium italic">{t("App.name")}</h1>
+          <p className="font-serif text-lg leading-relaxed">{t("App.tagline")}</p>
+        </div>
+        <Link
+          href="/entrar"
+          className="flex min-h-13 items-center justify-center rounded-xl bg-wood text-[15px] font-semibold text-paper-light"
+        >
+          {t("Home.login")}
+        </Link>
+      </Screen>
+    );
+  }
 
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-6 py-5">
-      <div className="flex justify-end">
-        <LanguageSwitcher />
-      </div>
-      <div className="flex flex-1 flex-col items-center justify-center gap-5 text-center">
-        <div aria-hidden="true" className="w-64">
-          <div className="flex h-28 items-end justify-center gap-1">
-            <span className="h-24 w-6 rounded-t-sm bg-moss" />
-            <span className="h-28 w-8 rounded-t-sm bg-[#c9a227]" />
-            <span className="h-[88px] w-5 rounded-t-sm bg-brick" />
-            <span className="h-[100px] w-7 rounded-t-sm bg-[#e4dccb]" />
-            <span className="h-[104px] w-7 rounded-t-sm bg-[#1f3a5f]" />
-            <span className="ml-5 h-24 w-7 origin-bottom-right -rotate-[14deg] rounded-t-sm bg-[#b5562f]" />
-          </div>
-          <div className="h-3 rounded-sm bg-gradient-to-b from-[#a0704a] to-[#7a4f2d] shadow-[0_8px_12px_-6px_rgba(60,35,15,.5)]" />
-        </div>
-        <h1 className="font-display text-6xl font-medium italic">{t("App.name")}</h1>
-        <p className="font-serif text-lg leading-relaxed">{t("App.tagline")}</p>
-        <p className="max-w-xs text-sm text-ink-soft">{t("Home.underConstruction")}</p>
-      </div>
-    </main>
+    <Screen>
+      <h1 className="font-display text-3xl font-semibold">{t("Home.hello", { name: viewer.displayName })}</h1>
+      <p className="font-serif text-lg leading-relaxed">{t("Home.comingSoon")}</p>
+      <InviteCard createInvite={createInvite} />
+      <form action={signOut}>
+        <button type="submit" className="min-h-11 text-sm font-medium text-brick">
+          {t("Auth.logout")}
+        </button>
+      </form>
+    </Screen>
   );
 }

@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { addFromCatalog } from "@/app/actions/books";
+import { addFromCatalog, saveMyProgress } from "@/app/actions/books";
 import { BookCover } from "@/components/BookCover";
+import { ReadingProgress } from "@/components/ReadingProgress";
 import { SpoilerText } from "@/components/SpoilerText";
 import { Stars } from "@/components/Stars";
 import { getViewer } from "@/lib/auth/viewer";
@@ -58,6 +59,13 @@ export default async function BookPage(props: PageProps<"/libro/[id]">) {
               {t(`Shelves.${book.mine.status}`)}
             </span>
           </div>
+          {book.mine.status === "reading" && (
+            <ReadingProgress
+              initialPage={book.mine.currentPage}
+              totalPages={book.pages}
+              save={saveMyProgress.bind(null, book.mine.id, book.id)}
+            />
+          )}
           <div className="flex items-center justify-between gap-3 rounded-2xl border border-sand bg-paper-light px-4 py-3.5">
             <div className="flex flex-col gap-1.5">
               <span className={label}>{t("Book.yourRating")}</span>

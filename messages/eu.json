@@ -233,5 +233,20 @@
     "liked": "{name}(r)i gustatu zaio «{title}» liburuarekin egin duzuna",
     "commented": "{name}(e)k iruzkina egin du «{title}» liburuarekin egin duzunari buruz",
     "new": "Berria"
+  },
+  "Progress": {
+    "title": "Zure aurrerapena",
+    "percent": "%{percent}",
+    "ringLabel": "%{percent} irakurrita daramazu",
+    "noPercent": "Ehunekorik ez oraindik",
+    "pageOf": "{page}. orrialdea, {total} orrialdetik",
+    "notStarted": "Oraindik ez duzu idatzi zein orrialdetan zauden.",
+    "needTotal": "Idatzi liburuak zenbat orrialde dituen ehunekoa ikusteko.",
+    "pageLabel": "Zein orrialdetan zaude?",
+    "totalLabel": "Liburuaren orrialdeak",
+    "save": "Gorde",
+    "saved": "Gordeta",
+    "failed": "Ezin izan da gorde. Saiatu berriro.",
+    "tooHigh": "Liburuak {total} orrialde ditu."
   }
 }

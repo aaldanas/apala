@@ -233,5 +233,20 @@
     "liked": "A {name} le gusta lo que has hecho con «{title}»",
     "commented": "{name} ha comentado lo que has hecho con «{title}»",
     "new": "Nuevo"
+  },
+  "Progress": {
+    "title": "Tu progreso",
+    "percent": "{percent} %",
+    "ringLabel": "Llevas el {percent} % leído",
+    "noPercent": "Sin porcentaje todavía",
+    "pageOf": "Página {page} de {total}",
+    "notStarted": "Todavía no has apuntado por qué página vas.",
+    "needTotal": "Apunta cuántas páginas tiene el libro para ver el porcentaje.",
+    "pageLabel": "¿Por qué página vas?",
+    "totalLabel": "Páginas del libro",
+    "save": "Guardar",
+    "saved": "Guardado",
+    "failed": "No se ha podido guardar. Inténtalo de nuevo.",
+    "tooHigh": "El libro tiene {total} páginas."
   }
 }

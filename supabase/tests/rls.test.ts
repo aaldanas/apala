@@ -145,6 +145,13 @@ describe("apalas", () => {
   });
 });
 
+describe("quitar libros", () => {
+  it("nadie puede quitar libros de la apala de otro", async () => {
+    expect(await as(JON, `delete from public.user_books where user_id = $1 returning id`, [ANE])).toHaveLength(0);
+    expect(await as(ANE, `select id from public.user_books where user_id = $1`, [ANE])).not.toHaveLength(0);
+  });
+});
+
 describe("feed", () => {
   it("cada cambio de estado genera una actividad visible para los amigos", async () => {
     const kinds = await as<{ kind: string }>(JON, `select kind from public.activities order by created_at, kind`);

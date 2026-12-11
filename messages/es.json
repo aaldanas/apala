@@ -114,7 +114,11 @@
     "editionHas": "Tu edición tiene {pages} páginas.",
     "percentHint": "Del 0 al 100 %.",
     "spineAria": "{title}, {authors}. Toca para ver la portada.",
-    "coverAria": "{title}. Toca para ver opciones."
+    "coverAria": "{title}. Toca para ver opciones.",
+    "remove": "Quitar de mi apala",
+    "removeQuestion": "¿Quitar «{title}» de tu apala?",
+    "removeHint": "Se borrarán también tu nota, tu reseña y su actividad en el feed.",
+    "removeConfirm": "Quitar"
   },
   "Profile": {
     "title": "Perfil"

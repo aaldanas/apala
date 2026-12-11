@@ -30,11 +30,12 @@ type Props = {
   items: ShelfItem[];
   move: (id: string, status: ShelfStatus, extras?: MoveExtras) => Promise<void>;
   reorder: (id: string, beforeId: string | null) => Promise<void>;
+  remove: (id: string) => Promise<void>;
 };
 
-type Step = "menu" | "ask" | "pages" | "left";
+type Step = "menu" | "ask" | "pages" | "left" | "remove";
 
-export function Shelves({ items, move, reorder }: Props) {
+export function Shelves({ items, move, reorder, remove }: Props) {
   const t = useTranslations();
   const [books, setBooks] = useState(items);
   const [openId, setOpenId] = useState<string | null>(null);
@@ -69,6 +70,15 @@ export function Shelves({ items, move, reorder }: Props) {
     );
     setStep(null);
     startTransition(() => move(id, status, extras));
+  }
+
+  function commitRemove() {
+    if (!selected) return;
+    const id = selected.id;
+    setBooks((prev) => prev.filter((b) => b.id !== id));
+    setOpenId(null);
+    setStep(null);
+    startTransition(() => remove(id));
   }
 
   function pick(status: ShelfStatus) {
@@ -128,7 +138,15 @@ export function Shelves({ items, move, reorder }: Props) {
         })}
       </div>
       {selected && step && (
-        <QuickMenu book={selected} step={step} setStep={setStep} pick={pick} commit={commitMove} close={closeMenu} />
+        <QuickMenu
+          book={selected}
+          step={step}
+          setStep={setStep}
+          pick={pick}
+          commit={commitMove}
+          remove={commitRemove}
+          close={closeMenu}
+        />
       )}
     </>
   );
@@ -200,10 +218,11 @@ type MenuProps = {
   setStep: (step: Step | null) => void;
   pick: (status: ShelfStatus) => void;
   commit: (status: ShelfStatus, extras?: MoveExtras) => void;
+  remove: () => void;
   close: () => void;
 };
 
-function QuickMenu({ book, step, setStep, pick, commit, close }: MenuProps) {
+function QuickMenu({ book, step, setStep, pick, commit, remove, close }: MenuProps) {
   const t = useTranslations();
   const [pages, setPages] = useState("");
   const [leftMode, setLeftMode] = useState<"page" | "percent">("page");
@@ -258,6 +277,24 @@ function QuickMenu({ book, step, setStep, pick, commit, close }: MenuProps) {
                   </button>
                 );
               })}
+            </div>
+            <button type="button" onClick={() => setStep("remove")} className="min-h-11 text-sm font-medium text-brick">
+              {t("Shelf.remove")}
+            </button>
+          </>
+        )}
+
+        {step === "remove" && (
+          <>
+            <p className="font-display text-lg font-semibold">{t("Shelf.removeQuestion", { title: book.title })}</p>
+            <p className="text-sm text-ink-soft">{t("Shelf.removeHint")}</p>
+            <div className="grid grid-cols-2 gap-2">
+              <button type="button" className={ghost} onClick={close}>
+                {t("Shelf.cancel")}
+              </button>
+              <button type="button" className="min-h-12 rounded-xl bg-brick text-sm font-semibold text-paper-light" onClick={remove}>
+                {t("Shelf.removeConfirm")}
+              </button>
             </div>
           </>
         )}

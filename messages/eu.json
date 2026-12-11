@@ -114,7 +114,11 @@
     "editionHas": "Zure edizioak {pages} orrialde ditu.",
     "percentHint": "0tik 100era.",
     "spineAria": "{title}, {authors}. Ukitu azala ikusteko.",
-    "coverAria": "{title}. Ukitu aukerak ikusteko."
+    "coverAria": "{title}. Ukitu aukerak ikusteko.",
+    "remove": "Kendu nire apaletik",
+    "removeQuestion": "«{title}» zure apaletik kendu?",
+    "removeHint": "Zure nota, iruzkina eta jarduerako sarrerak ere ezabatuko dira.",
+    "removeConfirm": "Kendu"
   },
   "Profile": {
     "title": "Profila"

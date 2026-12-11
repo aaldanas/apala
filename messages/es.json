@@ -75,5 +75,48 @@
     "rights": "Puedes pedir en cualquier momento ver, corregir o borrar tus datos y tu cuenta. Escribe a quien te invitó o abre una incidencia en el repositorio del proyecto.",
     "contact": "Repositorio del proyecto",
     "back": "Volver"
+  },
+  "Nav": {
+    "label": "Principal",
+    "search": "Buscar",
+    "shelf": "Mis libros",
+    "profile": "Perfil"
+  },
+  "Search": {
+    "title": "Buscar",
+    "label": "Buscar libros",
+    "placeholder": "Título, autor o ISBN",
+    "submit": "Buscar",
+    "noResults": "No hemos encontrado nada con «{query}».",
+    "error": "El catálogo no responde ahora mismo. Inténtalo en un rato.",
+    "add": "+ Quiero leer",
+    "added": "En tu apala",
+    "addAria": "Añadir {title} a Quiero leer",
+    "addError": "No se ha podido añadir",
+    "by": "de {authors}"
+  },
+  "Shelf": {
+    "empty": "Nada por aquí",
+    "emptyAll": "Tu apala está vacía. Busca un libro para empezar.",
+    "goSearch": "Buscar libros",
+    "moveTo": "Mover a",
+    "close": "Cerrar",
+    "cancel": "Cancelar",
+    "pagesQuestion": "¿Tu edición tiene {pages} páginas?",
+    "yes": "Sí, empezar",
+    "no": "No, cambiar",
+    "pagesLabel": "Páginas de tu edición",
+    "start": "Empezar a leer",
+    "leftQuestion": "¿Dónde lo has dejado?",
+    "page": "Página",
+    "percent": "Porcentaje",
+    "leave": "Dejar el libro",
+    "editionHas": "Tu edición tiene {pages} páginas.",
+    "percentHint": "Del 0 al 100 %.",
+    "spineAria": "{title}, {authors}. Toca para ver la portada.",
+    "coverAria": "{title}. Toca para ver opciones."
+  },
+  "Profile": {
+    "title": "Perfil"
   }
 }

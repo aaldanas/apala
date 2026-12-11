@@ -447,3 +447,46 @@ describe("perfil", () => {
     }
   });
 });
+
+describe("progreso", () => {
+  let userBookId: string;
+  const activities = async () =>
+    (await as<{ n: number }>(ANE, `select count(*)::int as n from public.activities where user_id = $1`, [ANE]))[0].n;
+
+  beforeAll(async () => {
+    const [book] = await as<{ id: string }>(
+      ANE,
+      `insert into public.books (title, authors, page_count, source, created_by)
+       values ('Soinujolearen semea', '{Bernardo Atxaga}', 400, 'manual', $1) returning id`,
+      [ANE],
+    );
+    const [row] = await as<{ id: string }>(
+      ANE,
+      `insert into public.user_books (user_id, book_id, status) values ($1, $2, 'reading') returning id`,
+      [ANE, book.id],
+    );
+    userBookId = row.id;
+  });
+
+  it("cada uno apunta la página por la que va y los miembros la ven", async () => {
+    await as(ANE, `update public.user_books set current_page = 120 where id = $1`, [userBookId]);
+    const [row] = await as<{ current_page: number }>(JON, `select current_page from public.user_books where id = $1`, [userBookId]);
+    expect(row.current_page).toBe(120);
+  });
+
+  it("nadie cambia la página de otro", async () => {
+    expect(await as(JON, `update public.user_books set current_page = 5 where id = $1 returning id`, [userBookId])).toHaveLength(0);
+    const [row] = await as<{ current_page: number }>(ANE, `select current_page from public.user_books where id = $1`, [userBookId]);
+    expect(row.current_page).toBe(120);
+  });
+
+  it("la página no puede ser negativa", async () => {
+    await expect(as(ANE, `update public.user_books set current_page = -1 where id = $1`, [userBookId])).rejects.toThrow(/check/);
+  });
+
+  it("cambiar de página no publica nada en el feed", async () => {
+    const before = await activities();
+    await as(ANE, `update public.user_books set current_page = 121 where id = $1`, [userBookId]);
+    expect(await activities()).toBe(before);
+  });
+});

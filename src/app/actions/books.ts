@@ -7,6 +7,7 @@ import { addExistingBook, saveReview, type ReviewInput } from "@/lib/books/book-
 import type { CatalogBook } from "@/lib/books/openlibrary";
 import { addManualToShelf, addToShelf, moveToShelf, removeFromShelf, reorderInShelf, type MoveExtras } from "@/lib/books/shelf-data";
 import { parseManualBook, type ManualErrors } from "@/lib/books/manual";
+import { isValidProgress, saveProgress } from "@/lib/books/progress";
 import { isValidRating } from "@/lib/books/rating";
 import { SHELF_STATUSES, type ShelfStatus } from "@/lib/books/shelves";
 import { createClient } from "@/lib/supabase/server";
@@ -56,6 +57,24 @@ export async function saveMyReview(userBookId: string, bookId: string, input: Re
   try {
     const { userId, supabase } = await member();
     await saveReview(supabase, userId, userBookId, input);
+    revalidatePath(`/libro/${bookId}`);
+    return "saved";
+  } catch {
+    return "error";
+  }
+}
+
+/** Guarda la página por la que vas en un libro (y, si no se sabía, cuántas páginas tiene). */
+export async function saveMyProgress(
+  userBookId: string,
+  bookId: string,
+  currentPage: number,
+  totalPages: number | null,
+): Promise<"saved" | "error"> {
+  if (!isValidProgress(currentPage, totalPages)) return "error";
+  try {
+    const { userId, supabase } = await member();
+    await saveProgress(supabase, userId, userBookId, currentPage, totalPages);
     revalidatePath(`/libro/${bookId}`);
     return "saved";
   } catch {

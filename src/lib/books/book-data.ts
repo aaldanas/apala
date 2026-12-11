@@ -17,6 +17,7 @@ export type MyReading = {
   review: string | null;
   spoiler: boolean;
   editionPages: number | null;
+  currentPage: number | null;
   startedOn: string | null;
   finishedOn: string | null;
 };
@@ -40,6 +41,7 @@ type ReadingRow = {
   review: string | null;
   review_has_spoilers: boolean;
   edition_pages: number | null;
+  current_page: number | null;
   started_on: string | null;
   finished_on: string | null;
   profiles: { display_name: string } | null;
@@ -58,7 +60,7 @@ export async function getBookDetail(supabase: SupabaseClient, bookId: string, us
 
   const { data, error } = await supabase
     .from("user_books")
-    .select("id, user_id, status, rating, review, review_has_spoilers, edition_pages, started_on, finished_on, profiles(display_name)")
+    .select("id, user_id, status, rating, review, review_has_spoilers, edition_pages, current_page, started_on, finished_on, profiles(display_name)")
     .eq("book_id", bookId);
   if (error) throw error;
   const rows = (data ?? []) as unknown as ReadingRow[];
@@ -79,6 +81,7 @@ export async function getBookDetail(supabase: SupabaseClient, bookId: string, us
           review: mineRow.review,
           spoiler: mineRow.review_has_spoilers,
           editionPages: mineRow.edition_pages,
+          currentPage: mineRow.current_page,
           startedOn: mineRow.started_on,
           finishedOn: mineRow.finished_on,
         }
